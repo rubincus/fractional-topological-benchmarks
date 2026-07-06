@@ -1,0 +1,15 @@
+\begin{table}[H]
+\caption{Reference graph generation protocol used for invariants, MMD, and $\widehat{\Omega}^{(\alpha)}$ diagnostics.}
+\label{tab:graph-protocol}
+\centering
+\small
+\begin{tabular}{p{0.13\textwidth}rrp{0.31\textwidth}p{0.24\textwidth}}
+\toprule
+family & graphs & $|V|$ & parameters & invariant normalization\\
+\midrule
+geometric & 12 & 48 & connected random geometric; radius 0.24 & degree, beta1, connectivity, radius, triangles; z-scored before MMD\\
+small-world & 12 & 48 & Watts-Strogatz; k=4; beta 0.18 & same z-scored invariant vector\\
+cycle+chords & 12 & 48 & cycle plus floor(|V|/4) non-neighbor chords & same z-scored invariant vector\\
+\bottomrule
+\end{tabular}
+\end{table}

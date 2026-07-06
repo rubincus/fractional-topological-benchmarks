@@ -1,0 +1,69 @@
+\section{Finite graphs, invariants, and future GNN extensions}
+
+The validated graph layer is not a trained Graph-VAE or Graph-GAN. It is a finite-graph benchmark suite with topological and spectral invariants. The purpose is to audit operators before adding generative learning.
+
+\subsection{Graph representation}
+
+Let $G=(V,E,A)$ be a simple undirected graph with symmetric adjacency matrix $A$. The implemented observables are degree, degree dispersion, number of connected components, cycle rank $\beta_1$, triangle count, algebraic connectivity, spectral radius, and Laplacian spectrum. None of these reported metrics depends on the arbitrary node ordering.
+
+\begin{postulado}[Label invariance]
+Every reported graph observable must satisfy
+\begin{equation}
+  \mathcal{O}(PAP^\top)=\mathcal{O}(A)
+\end{equation}
+for every permutation matrix $P$.
+\end{postulado}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{assets/fig13_dynamic_spacetime_graph.pdf}
+  \caption{Reference graph sequence used as motivation. The implemented benchmarks evaluate static graph ensembles and their invariants.}
+\end{figure}
+
+\subsection{Finite topological operator and perturbations}
+
+The validated operator is \eqref{eq:omega-implemented}. Its quadratic form is
+\begin{equation}
+  \langle u,\widehat{\Omega}^{(\alpha)}u\rangle
+  =
+  \eta_0\|u\|^2
+  +\eta_1\langle u,L_G^{\alpha}u\rangle
+  +\sum_i(\eta_2 c_{\triangle,i}+\eta_3 c_{\deg,i})|u_i|^2.
+\end{equation}
+With $\eta_i\ge0$ and $L_G\ge0$, the operator is semibounded in finite dimension. This is an implementation check, not a deep physical theorem.
+
+To test the risk of richer terms, we introduce
+\begin{equation}
+  \widehat{\Omega}^{(\alpha)}_{\epsilon}
+  =
+  \widehat{\Omega}^{(\alpha)}+\epsilon S_G,
+  \qquad
+  S_G=S_G^\top,\quad \|S_G\|_2=1,
+\end{equation}
+where $S_G$ is a signed perturbation supported on existing edges. The benchmark reports the first perturbation range where positivity is lost.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{assets/fig15_topological_invariants.pdf}
+  \caption{Normalized weighted proxies monitored as $\alpha$ varies. Pure combinatorial invariants such as absolute $\beta_0$ and $\beta_1$ do not depend on $\alpha$ for a fixed graph; the plotted quantities are filtered or weighted diagnostics, not raw graph counts.}
+\end{figure}
+
+\subsection{Reference distribution and future generative models}
+
+The reference distribution $p_{\mathrm{ref}}$ combines random geometric graphs, small-world graphs, and cycle graphs with chords. Out-of-distribution graphs are compared by MMD over normalized invariants. This is not a validation of a generator. It is a minimum barrier that any future Graph-VAE should pass.
+
+A Graph-VAE may later compress graph classes with similar invariants, and a Graph-GAN may explore synthetic graph diversity. In this manuscript they are not trained and they do not support any main result.
+
+\begin{lstlisting}[caption={Minimum contract for a future Graph-VAE.}]
+Input: reference graph ensemble G_ref with invariant table I(G)
+for each seed:
+    train encoder q_phi(z|G) and decoder p_theta(G|z)
+    report reconstruction, KL, invariant error, and collapse diagnostics
+    sample graphs from the prior and compute MMD(I(G_ref), I(G_sample))
+    evaluate OOD separation on held-out graph families
+Return multi-seed table, trained weights, and failure cases
+\end{lstlisting}
+
+\subsection{Theory status}
+
+The finite-dimensional PSD checks above are the validated graph result. A continuum convergence statement requires additional functional-analytic assumptions and is therefore placed in Appendix~\ref{app:conditional-forms}. The main text uses graph refinement only as a numerical anchor, not as a proof for arbitrary graph families.

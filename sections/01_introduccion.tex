@@ -1,0 +1,52 @@
+\section{Introduction}
+
+Many models in mathematical physics and scientific computing use nonlocal operators, fractional memory, graph discretizations, or data-driven solvers to represent effective behavior that is difficult to describe with purely local differential equations. The question addressed in this paper is deliberately narrow: can a fractional-topological operator family be turned into a reproducible benchmark framework that detects stability, loss of positivity, and Pareto non-optimality in combined nonlocal operators?
+
+We study this question through the Coupled Fractional Dynamics Framework (MDFA). In its original form, MDFA was motivated by quantum-gravity language. Here we recast it as a computational simulation framework. The physical motivation remains useful, but it does not determine the validity of the results. The results are judged by manufactured solutions, convergence rates, spectral stability, graph-refinement tests, ablations, baselines, and reproducibility.
+
+\subsection{Problem setting and scope}
+
+General relativity models gravity through a smooth Lorentzian metric, whereas quantum field theory organizes matter through operators on Hilbert spaces. Canonical approaches such as ADM and the Wheeler--DeWitt equation expose important conceptual problems, including the problem of time and ultraviolet regularization \citep{Dirac1958Hamiltonian,Arnowitt1960Dynamics,Arnowitt1962ADM,DeWitt1967Canonical}. For the present paper, this background is only motivation. We do not solve the Hamiltonian constraint, reconstruct a dynamical metric, or validate a microscopic physical model.
+
+The operational problem is simpler. We test whether three computable layers can be combined in a controlled and falsifiable way:
+\begin{enumerate}
+  \item a fractional time-memory operator, implemented with the Caputo L1 scheme;
+  \item a positive spectral spatial operator, implemented as a Riesz/fractional Laplacian;
+  \item a finite-graph topological penalty $\widehat{\Omega}^{(\alpha)}$, built from a graph Laplacian and diagonal topological features.
+\end{enumerate}
+The SciML component is a scalar fPINN for a manufactured 1D+1 problem. It is not a spinor-metric network and it is not coupled to a trained Graph-VAE. Generative graph models and full metric dynamics are treated only as future extensions.
+
+The novelty is therefore methodological. It is not the Caputo derivative, the Riesz operator, the L1 scheme, the existence of PINNs, or graph regularization. The new contribution is an executable benchmark that applies these known tools to one fractional-topological operator family and forces it to pass explicit tests: convergence on manufactured problems, finite-graph semiboundedness, PSD-loss detection under signed perturbations, UV/IR Pareto comparison against classical filters, multi-seed fPINN ablation, graph-family specification, and regenerated tables and figures.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.97\textwidth]{assets/fig01_mdfa_pipeline.pdf}
+  \caption{Reproducible MDFA/SciML workflow. Formal hypotheses define operator constraints, while the computational layer generates CSV metrics, tests, tables, and figures from code.}
+\end{figure}
+
+\subsection{Why fractional and graph operators?}
+
+Fractional derivatives are useful because they encode memory and nonlocality in a mathematically explicit way \citep{Caputo1967Linear,Samko1993Fractional,Podlubny1999Fractional,MetzlerKlafter2000Random,Tarasov2010Fractional}. For $0<\alpha<1$, the Caputo derivative of a sufficiently regular function is
+\begin{equation}
+  {}^{\mathrm{C}}D^{\alpha}_{0+}f(t)=\frac{1}{\Gamma(1-\alpha)}\int_{0}^{t}\frac{f'(s)}{(t-s)^{\alpha}}\,\dd s.
+\end{equation}
+This formula shows that the current state depends on the whole past, with a singular but integrable kernel. In space, the spectral fractional Laplacian is defined by
+\begin{equation}
+  (-\Delta)^{\alpha}f=\sum_{n=0}^{\infty}\lambda_n^{\alpha}\langle f,\phi_n\rangle \phi_n,
+\end{equation}
+where $-\Delta\phi_n=\lambda_n\phi_n$. This construction preserves positivity and self-adjointness under standard assumptions.
+
+The graph component replaces a local scalar potential by a finite-dimensional topological penalty,
+\begin{equation}
+  \widehat{\Omega}^{(\alpha)}_G
+  =\eta_0 I+\eta_1 L_G^{\alpha}
+  +\operatorname{diag}(\eta_2 c_{\triangle}+\eta_3 c_{\deg}),
+  \qquad \eta_i\ge0.
+\end{equation}
+Here $L_G^\alpha$ is the spectral fractional graph Laplacian, $c_\triangle$ measures normalized triangle participation, and $c_{\deg}$ penalizes degree irregularity. This operator is intentionally simple: its symmetry and semiboundedness can be audited in finite dimension. Signed non-diagonal terms are not assumed safe; they are tested as perturbations.
+
+\subsection{Computational contribution and non-contribution}
+
+The paper contributes a reproducible benchmark suite rather than a broad physical claim. The suite includes Caputo and Riesz validation, manufactured 1D+1 and separable scalar three-dimensional solvers, finite-graph diagnostics for $\widehat{\Omega}^{(\alpha)}$, non-diagonal perturbation audits, graph-refinement tests, spectral-dimension anchors, UV/IR baseline controls, CPU fPINN training with multiple seeds, fPINN sensitivity sweeps, graph-family summaries, measured runtime, and environment metadata.
+
+The central editorial position is conservative. MDFA is not claimed to be a superior pure UV filter: the Pareto analysis shows that fixed cutoffs can dominate it in spectral UV/IR trade-offs. The interesting claim is narrower. A fractional-topological framework can make nonlocal operators, graph penalties, and SciML residuals auditable in a single reproducible pipeline.

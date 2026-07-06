@@ -1,0 +1,19 @@
+caputo:
+  alpha: 0.65
+  power: 3.0
+  final_time: 1.0
+  intervals: [64, 128, 256, 512]
+riesz:
+  order: 1.4
+  length: 1.0
+  interior_nodes: 256
+  modes: [1, 2, 4, 8]
+graphs:
+  nodes: 48
+  seeds: [1, 2, 3, 4, 5]
+  ensembles: [geometric, small_world, cycle_chords]
+spectral_ablation:
+  alphas: [0.55, 0.65, 0.75, 0.90, 1.00]
+  k_max: 1000.0
+  points: 20000
+  uv_threshold: 100.0

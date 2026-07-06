@@ -1,0 +1,16 @@
+\begin{table}[H]
+\centering
+\caption{fPINN validation scope after this revision.}
+\label{tab:fpinn-validation-scope}
+\begin{tabular}{p{0.30\textwidth}p{0.28\textwidth}p{0.30\textwidth}}
+\toprule
+item & status & interpretation\\
+\midrule
+main manufactured 1D+1 case & implemented with five seeds & training infrastructure validated on one scalar benchmark\\
+$\alpha/s$ and architecture sweeps & implemented with three seeds per setting & robustness check, not hyperparameter optimization\\
+modest grid increase & implemented on 24x24 and 32x32 grids & checks basic grid sensitivity only\\
+DeepXDE or independent fPINN implementation & not included in local evidence & required before a strong fPINN validation claim\\
+multiple boundary-condition families & not included in local evidence & required before journal submission if fPINN performance is central\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[H]
+\centering
+\caption{Numerical tolerances used as internal acceptance criteria.}
+\small
+\begin{tabular}{p{0.23\textwidth}p{0.37\textwidth}p{0.29\textwidth}}
+\toprule
+\textbf{Module} & \textbf{Criterion} & \textbf{Tolerance or threshold} \\
+\midrule
+Caputo L1 & Manufactured $u(t)=t^p$ with $\alpha=0.65$ & Empirical order in $[1.25,1.45]$ \\
+Riesz spectral & 1D sine eigenfunctions & Relative $L^2$ error $<5\times10^{-11}$ \\
+1D+1 solver & Fractional manufactured solution & Empirical order $>1.25$ and final error $<5\times10^{-5}$ \\
+Separable scalar three-dimensional solver & Separable manufactured solution & Empirical order $>1.25$ and final error $<2\times10^{-5}$ \\
+$\widehat{\Omega}^{(\alpha)}$ & Symmetry and semiboundedness on admissible graphs & Symmetry error $<10^{-12}$ and $\lambda_{\min}\ge -10^{-10}$ \\
+Non-diagonal perturbation & Sweep of $\widehat{\Omega}^{(\alpha)}+\epsilon S_G$ & Report first $\epsilon$ with PSD loss; reject unreported extensions \\
+Graph refinement & Scaled cycle graphs toward $S^1$ & Decreasing spectral error and empirical order $>1.5$ \\
+Spectral dimension & $S^1$ and $T^2$ anchors & Maximum absolute error $<0.02$ \\
+CPU fPINN & Multi-seed training, ablation, and small sensitivity sweeps & Mean relative error $<1.5\times10^{-2}$ for the main run, Student-$t$ confidence interval reported, architecture/sensitivity/grid tables present, and direct L1 comparison required \\
+UV/IR Pareto & MDFA versus spectral filters & Report whether MDFA lies on the Pareto frontier and repeat under multiple IR budgets \\
+Graph families & Reference graph protocol and OOD diagnostics & Generation parameters, seeds, sizes, invariant normalization, MMD kernel/bandwidth, and seed sensitivity reported \\
+Release package & External archive for submission & URL, commit hash, DOI, checksums, environment, and CI required before journal submission \\
+\bottomrule
+\end{tabular}
+\end{table}

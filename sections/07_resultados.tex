@@ -1,0 +1,51 @@
+\section{Results and benchmark interpretation}
+
+All results in this section come from regenerable CSV files. They are internal computational evidence: they test operator consistency, solver behavior, graph stability, and regularization sensitivity. They are not external physical validation of MDFA.
+
+\input{paper_tables/tab_claim_evidence_status}
+
+\subsection{Operators and manufactured solvers}
+
+The Caputo L1 scheme converges monotonically under time-step refinement, with empirical order \MDFACaputoOrder. For the smooth manufactured case with $\alpha=0.65$, this is consistent with the expected $2-\alpha$ regime. The Riesz spectral layer reproduces sine eigenfunctions with maximum relative error \MDFARieszMaxError.
+
+The manufactured 1D+1 fractional diffusion solver reaches final error \MDFADiffusionError\ with order \MDFADiffusionOrder. The separable scalar three-dimensional manufactured case reaches error \MDFAThreeDError\ with order \MDFAThreeDOrder. These results are important because the paper validates assembled scalar solvers, not only isolated operators.
+
+\subsection{Graph operator and refinement}
+
+For all tested graphs and values of $\alpha$, $\widehat{\Omega}^{(\alpha)}$ has symmetry error \MDFAOmegaSymmetry\ and semiboundedness rate \MDFAOmegaSemiboundedRate. The smallest observed eigenvalue is \MDFAOmegaMinEigen. This supports its use as a stable finite-dimensional energy penalty under non-negative coefficients.
+
+The signed non-diagonal perturbation audit changes the interpretation. Positivity is not automatic once signed transport-like terms are added. In the current suite, loss of PSD appears from $\epsilon=\MDFAOmegaPerturbFirstLoss$, while at $\epsilon=10^{-2}$ the PSD rate remains \MDFAOmegaPerturbPSDRateAtOneEMinusTwo. This separates the validated diagonal operator from richer non-diagonal physical operators that would require additional form constraints. The partial $(\alpha_t,\alpha_x,\alpha_G)$ diagnostic is consistent with this limited reading: it checks numerical sensitivity of the coupled convention but does not identify three independent physical parameters.
+
+Cycle-graph refinement gives a numerical bridge to continuum analysis. The scaled fractional eigenvalues converge to the continuum spectrum with order \MDFAGraphRefinementOrder, and the final maximum error is \MDFAGraphRefinementError. Spectral-dimension anchors recover $d_s=1$ and $d_s=2$ with maximum error \MDFASpectralDimMaxError. This does not prove convergence of $\widehat{\Omega}^{(\alpha)}$ on arbitrary graph families, but it provides canonical cases where the discrete functional calculus recovers expected limits. The graph-family protocol uses \MDFAGraphReferenceGraphs\ reference graphs, fixed seeds, explicit generation parameters, standardized invariant vectors before MMD, size checks up to 128 nodes, and OOD families beyond the reference prior.
+
+\subsection{UV ablation and Pareto frontier}
+
+\input{paper_tables/tab_spectral_ablation}
+
+At $\alpha=0.55$, MDFA reaches \MDFAUvSuppression\ dB of UV suppression. This suppression comes with low-frequency distortion \MDFALowKDistortion. The stricter equivalent-cutoff control shows that a fixed cutoff with scale \MDFAEquivalentCutoff\ can match the MDFA UV energy with IR distortion \MDFAEquivalentCutoffLowK. The Pareto frontier makes the limitation explicit: under $\delta_{\mathrm{IR}}\le2\times10^{-2}$, the best global baseline is \MDFAParetoBestFamily\ with \MDFAParetoBestUV\ dB, while the best MDFA point reaches \MDFAParetoMDFABestUV\ dB. The additional budget-sensitivity table repeats the comparison under stricter and looser IR budgets, so the negative conclusion is not tied to a single threshold.
+
+The correct conclusion is conservative. MDFA should not be presented as a superior pure spectral UV filter. Its value is the combination of fractional smoothing, finite-graph penalties, stability checks, reproducible diagnostics, and explicit failure criteria.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{assets/fig03_spectral_ablation.pdf}
+  \caption{UV ablation against the unregularized propagator, a weak fractional filter, and a fixed cutoff.}
+\end{figure}
+
+\subsection{Graph distribution and OOD behavior}
+
+The graph ensembles show broad variation in $\beta_1$ and algebraic connectivity. This confirms that the reference distribution is not trivial. OOD evaluation adds a quantitative barrier: the maximum observed MMD is \MDFAOODMaxMMD. The MMD protocol now reports the RBF bandwidth and a seed-block sensitivity summary. The current version does not train or validate a Graph-VAE. It only defines a reference distribution, exports invariants, checks size and seed sensitivity, and verifies that $\widehat{\Omega}^{(\alpha)}$ is stable on those graphs.
+
+\subsection{fPINN status and external validation}
+
+The fPINN now runs on CPU for the manufactured 1D+1 problem with \MDFAFPINNSeeds\ seeds. The mean relative error is \MDFAFPINNRelMean\ with standard deviation \MDFAFPINNRelStd\ and Student-$t$ 95\% confidence half-width \MDFAFPINNRelCI; the mean residual MSE is \MDFAFPINNResidual. This validates the training infrastructure in a controlled scalar case. It does not validate the full spinor-metric system, and it does not replace an external DeepXDE or independent fPINN implementation.
+
+The ablation indicates that the weak interior anchor does not dominate performance when hard constraints and the fractional residual are imposed. The weak-anchor and residual-only variants are nearly indistinguishable: \MDFAFPINNRelMean\ versus \MDFAFPINNResidualOnlyRelMean. The standard soft-constraint fPINN gives \MDFAFPINNSoftStandardRelMean, and the IC/BC-only run without the interior residual gives \MDFAFPINNICBCOnlyRelMean. Therefore, the fPINN captures information from the fractional residual, but the direct L1 solver remains more accurate with error \MDFAFDBaselineRel. The sensitivity sweep reaches worst mean error \MDFAFPINNSensitivityWorst\ at $\alpha=\MDFAFPINNSensitivityWorstAlpha$ and $s=\MDFAFPINNSensitivityWorstS$, and the best small architecture in the sweep is \MDFAFPINNBestArchitecture\ with mean error \MDFAFPINNBestArchError. The added grid table checks a modest resolution increase, but the evidence remains a small manufactured benchmark rather than a mature neural-solver campaign.
+
+External physical validation remains open. The paper includes known-limit anchors such as spectral dimensions of $S^1$ and $T^2$, but it does not compare MDFA observables against observational data or independent quantum-gravity simulations. The mature claim is numerical and methodological, not phenomenological.
+
+\subsection{Internal numerical conclusions}
+
+The benchmarks support five limited statements. First, the implemented fractional operators recover manufactured solutions and known spectra. Second, the 1D+1 and separable scalar three-dimensional solvers converge on manufactured problems. Third, the finite graph operator is symmetric and semibounded under its stated coefficient conditions, while non-diagonal terms require extra controls. Fourth, the scalar fPINN is stable across the tested seeds and learns from the residual, but it is less accurate than the direct L1 solver. Fifth, MDFA provides measurable UV suppression but is not Pareto-optimal as a pure spectral filter.
+
+The paper does not claim a validated dynamical metric, a solution to the Hamiltonian constraint, or a complete regularization of quantum gravity. The correct reading is methodological: MDFA is a computable and falsifiable fractional-topological benchmark framework under idealized conditions.

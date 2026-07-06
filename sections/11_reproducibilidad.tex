@@ -1,0 +1,56 @@
+\section{Code, data, and reproducibility}
+
+The supplementary package contains the manuscript, operators, benchmarks, and unit tests. The minimum structure is:
+\begin{lstlisting}[caption={Reproducible package structure.}]
+src/mdfa/operators/      Caputo, Riesz, and Omega^(alpha)
+src/mdfa/graphs/         graph ensembles and invariants
+src/mdfa/benchmarks/     manufactured tests, simulations, and ablations
+src/mdfa/models/         CPU PyTorch fPINN
+scripts/                 table and figure regeneration
+tests/                   pytest unit tests
+results/benchmarks/      versioned CSV outputs
+paper_tables/            generated LaTeX tables and macros
+assets/                  manuscript figures
+submission/              highlights and data/code statement
+\end{lstlisting}
+
+\subsection{Environment}
+
+The reproducible environment is defined by \texttt{requirements.txt}, \texttt{requirements-lock.txt}, and \texttt{environment.yml}. The workflow is CPU-reproducible:
+\begin{lstlisting}[caption={Windows reproduction commands.}]
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe scripts\run_benchmarks.py
+\end{lstlisting}
+The PyTorch layer is used in CPU mode. No GPU is required for the reported results.
+
+\input{paper_tables/tab_environment}
+\input{paper_tables/tab_runtime_summary}
+
+\subsection{Release identifiers and CI}
+
+The local package is executable, but a journal submission requires an external frozen archive. The submitted version must include all of the following metadata in the data/code availability statement and in the reference list:
+\begin{enumerate}
+  \item an anonymous review URL or a public repository URL;
+  \item the exact commit hash of the submitted snapshot;
+  \item a persistent DOI from Zenodo, OSF, Figshare, or an equivalent archival service;
+  \item checksums for the archive and regenerated CSV files;
+  \item license metadata: MIT for code and CC-BY-4.0 for manuscript and figures, unless journal policy requires otherwise;
+  \item CI: \texttt{.github/workflows/ci.yml} is included for Ubuntu CPU reproduction.
+\end{enumerate}
+If these identifiers are absent, the manuscript should be treated as a local pre-submission draft rather than a submission-ready SCIE article.
+
+\subsection{Tests and tolerances}
+
+The \texttt{pytest} suite checks Caputo convergence, Riesz eigenfunctions, 1D+1 and separable scalar three-dimensional manufactured solvers, symmetry and semiboundedness of $\widehat{\Omega}^{(\alpha)}$, non-diagonal perturbation sensitivity, graph refinement, spectral-dimension anchors, UV ablation metrics, Pareto controls, graph-family diagnostics, OOD graph diagnostics, and CPU fPINN smoke tests.
+
+\input{paper_tables/tab_test_tolerances}
+
+These tests do not cover Graph-VAE training or the full spinor-metric coupling. Those modules must be added to CI before generative or strong geometric claims are made.
+
+\subsection{Traceability and internal rejection criteria}
+
+Every number reported in the abstract and results comes from the auto-generated benchmark macro file, produced by the benchmark script. Main tables are exported from versioned CSV files. Manual editing of numerical results is not recommended.
+
+The manuscript should be rejected or downgraded to a preliminary note if any of the following occurs: the $\alpha\to1$ limit fails to recover the baseline, the UV improvement disappears against an equivalent cutoff, the manufactured solvers do not converge, graph refinement fails to recover the expected spectrum, spectral-dimension anchors fall outside tolerance, $\widehat{\Omega}^{(\alpha)}$ loses semiboundedness on admissible graphs, a non-diagonal term is introduced without reporting its PSD-loss threshold, fPINN results depend qualitatively on one seed or one architecture, the direct solver comparison is omitted, external release identifiers are absent at submission, or main figures cannot be regenerated from clean code.

@@ -1,0 +1,45 @@
+\section{Conditional Form-Convergence Statement}
+\label{app:conditional-forms}
+
+This appendix records the theoretical statement used only as orientation for graph refinement. It is not needed to interpret the finite benchmark results. The statement is conditional because graph-to-continuum convergence depends on the graph family, the Hilbert-space identifications, and the compatibility of domains.
+
+\subsection{Hypotheses}
+
+Let $\Hh_h$ be finite-dimensional Hilbert spaces associated with graphs $G_h$, and let $\Hh$ be a limiting Hilbert space. Assume:
+\begin{enumerate}
+  \item there are identification maps $J_h:\Hh_h\to\Hh$ and restrictions $P_h:\Hh\to\Hh_h$ that are isometric or asymptotically isometric on bounded-energy subspaces;
+  \item $L_h\ge0$ are self-adjoint graph Laplacians and $L\ge0$ is a self-adjoint limiting operator;
+  \item the closed non-negative forms $a_h(u_h)=\langle u_h,L_hu_h\rangle_{\Hh_h}$ converge to $a(u)=\langle u,Lu\rangle_{\Hh}$ in the Mosco sense under $J_h$ \citep{Mosco1969Convergence,Kato1995Perturbation};
+  \item equivalently, under these identifications, the associated resolvents converge strongly on compatible vectors \citep{ReedSimon1980MethodsI};
+  \item $V_h$ are uniformly bounded self-adjoint perturbations and $J_hV_hP_hu\to Vu$ strongly for compatible $u$;
+  \item $\eta_0>0$ is used whenever inverse shifted operators are evaluated;
+  \item quadratic observables are evaluated only on families $u_h$ such that $J_hu_h\to u$ and $\sup_h q_h^{(\alpha)}(u_h)<\infty$.
+\end{enumerate}
+
+\begin{teorema}[Conditional convergence of fractional graph forms]
+Under the hypotheses above, for every $0<\alpha\le1$ the forms
+\begin{equation}
+  q_h^{(\alpha)}(u_h)
+  =
+  \langle u_h,L_h^{\alpha}u_h\rangle_{\Hh_h}
+  +\langle u_h,V_hu_h\rangle_{\Hh_h}
+  +\eta_0\|u_h\|_{\Hh_h}^2
+\end{equation}
+converge, in the identified Mosco sense, to
+\begin{equation}
+  q^{(\alpha)}(u)
+  =
+  \langle u,L^{\alpha}u\rangle_{\Hh}
+  +\langle u,Vu\rangle_{\Hh}
+  +\eta_0\|u\|_{\Hh}^2 .
+\end{equation}
+Consequently, the shifted resolvents of the associated operators converge strongly on compatible vectors. The associated contractive semigroups also converge strongly for fixed positive times. Quadratic energy observables converge for norm-compatible, uniformly bounded-energy families.
+\end{teorema}
+
+\begin{proof}
+Mosco convergence of densely defined closed non-negative forms implies strong resolvent convergence of the associated self-adjoint operators under the chosen identifications. The map $\lambda\mapsto \lambda^\alpha$ is operator-monotone and belongs to the standard Bernstein functional calculus for $0<\alpha\le1$; under the stated resolvent and form assumptions this preserves the corresponding fractional form convergence. The bounded perturbations $V_h$ are stable under form convergence because they are uniformly bounded and converge strongly on compatible vectors. The positive shift $\eta_0I$ prevents kernel degeneracy in inverse statements. Strong resolvent convergence gives the resolvent conclusion, and the semigroup conclusion follows from the standard Trotter-Kato form/resolvent framework. The final statement about quadratic observables is restricted to families with both norm convergence and uniformly bounded energy, which is exactly where lower semicontinuity and recovery sequences apply.
+\end{proof}
+
+\begin{observacion}
+The theorem does not apply to arbitrary graph ensembles, arbitrary signed non-diagonal perturbations, or learned graph generators. Those cases require separate compactness, identification, and domain-compatibility arguments.
+\end{observacion}

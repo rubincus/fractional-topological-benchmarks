@@ -1,0 +1,17 @@
+name: mdfa-sciml
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - networkx
+  - pyyaml
+  - pytest
+  - jinja2
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cpu
+      - torch

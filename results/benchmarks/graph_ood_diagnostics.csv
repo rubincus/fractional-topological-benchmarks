@@ -1,0 +1,5 @@
+ood_ensemble,mmd_to_reference,mmd_kernel,mmd_bandwidth,bandwidth_rule,reference_graphs,ood_graphs,nodes,seed_range,mean_betti1,mean_degree,mean_connectivity
+ood_barabasi_albert,0.8051539362388563,RBF,4.411755770119066,median pairwise distance on pooled z-scored features,36,12,48,1--12,45.0,3.833333333333334,0.6757838755875977
+ood_erdos_renyi_sparse,0.349338529733777,RBF,2.893604201618767,median pairwise distance on pooled z-scored features,36,12,48,1--12,25.916666666666668,2.8993055555555554,0.029683733936433462
+ood_path,0.5995257178072646,RBF,2.9517771532855948,median pairwise distance on pooled z-scored features,36,12,48,1--12,0.0,1.958333333333333,0.004282153522792961
+ood_star,1.7765021986527703,RBF,4.753357695410944,median pairwise distance on pooled z-scored features,36,12,48,1--12,0.0,1.958333333333333,0.999999999999976

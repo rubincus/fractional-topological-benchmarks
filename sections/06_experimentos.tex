@@ -1,0 +1,210 @@
+\section{Reproducible computational benchmarks}
+
+The numerical phase is a protocol for validation and falsification. The goal is not to simulate a complete cosmology. The goal is to verify that the implemented operators satisfy basic consistency, stability, and baseline-comparison tests before they are used inside SciML or future graph-generative modules.
+
+\begin{lstlisting}[caption={Full benchmark and table regeneration.}]
+python scripts/run_benchmarks.py
+python -m pytest
+\end{lstlisting}
+The versioned data are stored in \texttt{results/benchmarks/}, the LaTeX tables in \texttt{paper\_tables/}, and the figures in \texttt{assets/}.
+
+\subsection{E0: Caputo derivative against a manufactured solution}
+
+For $0<\alpha<1$, the L1 scheme on a uniform grid is
+\begin{equation}
+  {}^{\mathrm{C}}D_t^{\alpha}u(t_n)\approx \frac{1}{\Gamma(2-\alpha)\Delta t^{\alpha}}
+  \sum_{j=0}^{n-1}\left[(j+1)^{1-\alpha}-j^{1-\alpha}\right]\left(u(t_{n-j})-u(t_{n-j-1})\right).
+\end{equation}
+The manufactured solution $u(t)=t^p$ gives
+\begin{equation}
+  {}^{\mathrm{C}}D_t^{\alpha}t^p=
+  \frac{\Gamma(p+1)}{\Gamma(p+1-\alpha)}t^{p-\alpha}.
+\end{equation}
+With $\alpha=0.65$ and $p=3$, the benchmark reaches empirical order \MDFACaputoOrder\ and final error \MDFACaputoError.
+
+\input{paper_tables/tab_caputo_convergence}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig02_caputo_convergence.pdf}
+  \caption{Reproducible convergence of the Caputo L1 scheme against a manufactured solution.}
+\end{figure}
+
+\subsection{E1 and E2: manufactured scalar solvers}
+
+The 1D+1 manufactured problem is
+\begin{equation}
+  {}^{\mathrm{C}}D_t^{\alpha}u(x,t)+(-\partial_x^2)^{s/2}u(x,t)=f(x,t),
+\end{equation}
+with homogeneous Dirichlet boundary conditions and an exact source. The higher-dimensional check uses a separable scalar Dirichlet mode on a three-dimensional cube:
+\begin{equation}
+  {}^{\mathrm{C}}D_t^{\alpha}u(\mathbf{x},t)+(-\Delta)^{s/2}u(\mathbf{x},t)=f(\mathbf{x},t).
+\end{equation}
+This is not a closed coupled spacetime field simulation. It is a manufactured scalar test in three spatial dimensions plus time, included only to check tensor-product assembly and modal scaling.
+
+\input{paper_tables/tab_fractional_diffusion}
+\input{paper_tables/tab_fractional_diffusion_3d}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig21_fractional_diffusion.pdf}
+  \caption{Manufactured 1D+1 fractional diffusion convergence.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig24_fractional_diffusion_3d.pdf}
+  \caption{Manufactured separable scalar three-dimensional fractional diffusion convergence.}
+\end{figure}
+
+\subsection{E3: finite-graph operator diagnostics}
+
+Before adding learning, $\widehat{\Omega}^{(\alpha)}$ is evaluated on finite reference graphs. With non-negative coefficients, the implemented operator is symmetric and semibounded by construction. The test still matters because it checks the numerical implementation, graph preprocessing, and spectral functional calculus.
+
+\input{paper_tables/tab_omega_diagnostics}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig04_omega_spectrum.pdf}
+  \caption{Semiboundedness diagnostic for $\widehat{\Omega}^{(\alpha)}$ on reference graphs.}
+\end{figure}
+
+To avoid confusing this finite stability with a general theorem for richer operators, we add a normalized signed perturbation $S_G$ and test $\widehat{\Omega}^{(\alpha)}_\epsilon=\widehat{\Omega}^{(\alpha)}+\epsilon S_G$. The first observed positivity loss occurs at $\epsilon=\MDFAOmegaPerturbFirstLoss$, while the PSD rate at $\epsilon=10^{-2}$ is \MDFAOmegaPerturbPSDRateAtOneEMinusTwo.
+
+\input{paper_tables/tab_omega_nondiagonal}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig27_omega_nondiagonal.pdf}
+  \caption{Sensitivity of $\widehat{\Omega}^{(\alpha)}$ to symmetric signed non-diagonal perturbations.}
+\end{figure}
+
+\input{paper_tables/tab_graph_size_sensitivity}
+
+\subsection{E3b: partial decoupling of fractional parameters}
+
+The main suite couples one effective $\alpha$ for auditability. We also report a partial decoupling diagnostic in which $\alpha_t$ controls Caputo memory, $\alpha_x=s/2$ controls the scalar spatial operator, and $\alpha_G$ controls $\widehat{\Omega}^{(\alpha_G)}$. The diagnostic changes one role at a time around the baseline. It is not a parameter-identification experiment; it is a guard against hiding instability behind a single coupled sweep.
+
+\input{paper_tables/tab_alpha_decoupling}
+
+\subsection{E4: graph refinement and spectral dimension}
+
+The cycle graph with $n$ nodes is used as a periodic discretization of $S^1$. After scaling the graph Laplacian by $h^{-2}$, with $h=1/n$, the first fractional eigenvalues are compared against $(2\pi m)^{2\alpha}$. The maximum spectral error decreases with order \MDFAGraphRefinementOrder\ and reaches \MDFAGraphRefinementError.
+
+\input{paper_tables/tab_graph_refinement}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig22_graph_refinement.pdf}
+  \caption{Spectral convergence of the fractional Laplacian on refined cycle graphs.}
+\end{figure}
+
+We also include spectral-dimension anchors for known limits. The heat-trace estimator should recover $d_s=1$ for the cycle approximation to $S^1$ and $d_s=2$ for the discrete torus approximation to $T^2$. The maximum observed error is \MDFASpectralDimMaxError.
+
+\input{paper_tables/tab_spectral_dimension}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig25_spectral_dimension_anchors.pdf}
+  \caption{Spectral-dimension anchors against known geometric limits.}
+\end{figure}
+
+\subsection{E5: UV/IR controls and Pareto baseline}
+
+The UV ablation uses the spectral family in \eqref{eq:spectral-filter}. All filters are evaluated on the same grid $k\in[10^{-3},1000]$ with the same baseline propagator $G_0(k)=(k^2+1)^{-1}$. With cutoff $k_c=100$, the reported UV energy is
+\begin{equation}
+  E_{\mathrm{UV}}(F)=\int_{k\ge k_c} G_0(k)F(k)\,\mathrm{d}k,
+\end{equation}
+and UV suppression is $10\log_{10}(E_{\mathrm{UV}}(1)/E_{\mathrm{UV}}(F))$. The IR distortion is the relative $L_2$ distance between $G_0$ and $G_0F$ over $k<k_c$. A parameter pair is admissible only if it simultaneously provides UV suppression, bounded low-frequency distortion, finite total energy, and recovery of the unregularized baseline as $\alpha\to1$.
+
+\input{paper_tables/tab_parameter_sweep}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig18_parameter_region.pdf}
+  \caption{Admissible parameter region for the UV/IR sweep.}
+\end{figure}
+
+A fixed cutoff is then calibrated to match the UV energy of MDFA at each $\alpha$. This is a deliberately strict control: if the cutoff obtains the same UV suppression with lower IR distortion, MDFA should not be claimed to be a superior pure spectral filter.
+
+\input{paper_tables/tab_equivalent_cutoff}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig19_equivalent_cutoff.pdf}
+  \caption{Low-frequency distortion for MDFA and a UV-matched fixed cutoff.}
+\end{figure}
+
+\input{paper_tables/tab_pareto_baselines}
+
+The Pareto sweep uses MDFA points with $\alpha\in[0.55,1.00]$ and $\beta_0\in[0.5,3.0]$, fixed cutoffs $k_c\in[30,800]$, heat kernels $\tau\in[10^{-4},10^2]$, and rational filters with $k_c\in[30,800]$ and powers $p\in\{0.5,1,2,4\}$. To check that the negative conclusion is not an artifact of a single IR budget, the same Pareto summary is regenerated under three budgets.
+
+\input{paper_tables/tab_uv_ir_budget_sensitivity}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig23_pareto_baselines.pdf}
+  \caption{UV/IR Pareto frontier for MDFA, fixed cutoffs, heat kernels, and rational filters.}
+\end{figure}
+
+\subsection{E6: graph reference distribution and OOD diagnostics}
+
+The graph reference distribution is defined before any Graph-VAE is trained. It contains \MDFAGraphReferenceGraphs\ graphs across connected random geometric graphs, small-world graphs, and cycle graphs with chords. For each graph, the suite records degree statistics, $\beta_0$, $\beta_1$, algebraic connectivity, Laplacian spectral radius, and triangle count. Invariants are standardized by the reference mean and standard deviation before MMD is computed. The MMD uses a biased RBF estimator with bandwidth equal to the median pairwise distance on the pooled z-scored feature vectors.
+
+\input{paper_tables/tab_graph_protocol}
+\input{paper_tables/tab_graph_family_summary}
+
+The mean cycle rank is \MDFAMeanBettiOne. Across the graph-size sensitivity check, the worst observed minimum eigenvalue of $\widehat{\Omega}^{(\alpha)}$ is \MDFAGraphSizeWorstMinEigen.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.86\textwidth]{assets/fig05_graph_ensemble_diagnostics.pdf}
+  \caption{Topological and spectral diagnostics of the graph reference distribution.}
+\end{figure}
+
+OOD graph families are compared with the reference distribution by MMD over normalized invariants. The maximum observed MMD is \MDFAOODMaxMMD.
+
+\input{paper_tables/tab_graph_ood}
+\input{paper_tables/tab_graph_mmd_protocol}
+\input{paper_tables/tab_graph_mmd_seed_sensitivity}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig20_graph_ood.pdf}
+  \caption{MMD distance from OOD graph ensembles to the graph reference distribution.}
+\end{figure}
+
+\subsection{E7: CPU fPINN training and ablation}
+
+The fPINN benchmark trains a small PyTorch network on CPU with fixed seeds. It reports the mean, standard deviation, Student-$t$ 95\% confidence interval half-width, maximum relative error, residual MSE, wall time, loss reduction, final gradient norm, and ablation variants. The Student-$t$ interval is used because the main run has $n=5$ seeds.
+
+\input{paper_tables/tab_fpinn_hyperparameters}
+
+\input{paper_tables/tab_fpinn_multiseed}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig26_fpinn_multiseed.pdf}
+  \caption{Relative error of the 1D+1 fPINN over multiple CPU seeds.}
+\end{figure}
+
+\input{paper_tables/tab_fpinn_ablation}
+
+\input{paper_tables/tab_fpinn_sensitivity}
+\input{paper_tables/tab_fpinn_architecture}
+\input{paper_tables/tab_fpinn_grid_sensitivity}
+\input{paper_tables/tab_fpinn_validation_scope}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig28_fpinn_ablation.pdf}
+  \caption{fPINN ablation against the direct fractional finite-difference baseline.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig11_fractional_quadrature_complexity.pdf}
+  \caption{Expected scaling of direct fractional memory, FFT convolution, and compressed-memory approximations.}
+\end{figure}
+
+\input{paper_tables/tab_failure_modes}

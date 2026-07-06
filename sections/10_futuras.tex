@@ -1,0 +1,26 @@
+\section{Future work}
+
+Several tasks are needed before MDFA can support stronger claims.
+
+\subsection{Mathematical analysis}
+
+The main open mathematical tasks are:
+\begin{enumerate}
+  \item prove well-posedness for the scalar fractional problems under the kernels used here;
+  \item extend the conditional form-convergence result to broader graph families;
+  \item identify sufficient conditions for non-diagonal graph perturbations to preserve semiboundedness;
+  \item study identifiability of $\alpha$ and $\lambda_{\Omega}$ from observable data;
+  \item prove when the effective operator family converges to a standard local limit as $\alpha\to1$.
+\end{enumerate}
+
+\subsection{Numerical work}
+
+The numerical program should add larger fPINN campaigns, independent implementations such as DeepXDE where appropriate, compressed-memory schemes, stronger spectral and finite-element baselines, and uncertainty quantification for decoupled parameters $(\alpha_t,\alpha_x,\alpha_G)$, kernels, and boundary conditions. The small architecture and sensitivity sweeps reported here are a first robustness check, not an exhaustive fPINN study.
+
+\subsection{External validation}
+
+The present paper validates internal consistency. External validation would require comparisons against independent simulations, known effective models, or observationally constrained proxies. Such validation is outside the current scope.
+
+\subsection{External QML line}
+
+Quantum computing and QML are external future work. Any future use should be limited to independently benchmarked subroutines such as low-rank spectral estimation or sampling. QML is not part of the reproducible core of this paper.

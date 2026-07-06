@@ -1,0 +1,4 @@
+family,graphs,nodes,seed_range,parameters,normalization
+geometric,12,48,1--12,connected random geometric; radius 0.24,"degree, beta1, connectivity, radius, triangles; z-scored before MMD"
+small_world,12,48,1--12,Watts-Strogatz; k=4; beta 0.18,same z-scored invariant vector
+cycle_chords,12,48,1--12,cycle plus floor(|V|/4) non-neighbor chords,same z-scored invariant vector

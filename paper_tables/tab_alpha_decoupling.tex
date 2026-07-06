@@ -1,0 +1,17 @@
+\begin{table}[H]
+\caption{Partial decoupling diagnostic for temporal memory, spatial order, and graph order.}
+\label{tab:alpha-decoupling}
+\begin{tabular}{llllllll}
+\toprule
+case & $\alpha_t$ & $\alpha_x=s/2$ & $\alpha_G$ & $s$ & solver $L_2$ & $\lambda_{\min}(\Omega)$ & PSD \\
+\midrule
+coupled baseline & 0.65 & 0.70 & 0.70 & 1.40 & 1.61e-04 & 2.58e-02 & yes \\
+lower memory & 0.55 & 0.70 & 0.70 & 1.40 & 8.40e-05 & 2.58e-02 & yes \\
+higher memory & 0.85 & 0.70 & 0.70 & 1.40 & 5.68e-04 & 2.58e-02 & yes \\
+lower spatial order & 0.65 & 0.60 & 0.70 & 1.20 & 1.91e-04 & 2.58e-02 & yes \\
+higher spatial order & 0.65 & 0.90 & 0.70 & 1.80 & 1.12e-04 & 2.58e-02 & yes \\
+lower graph order & 0.65 & 0.70 & 0.55 & 1.40 & 1.61e-04 & 2.58e-02 & yes \\
+higher graph order & 0.65 & 0.70 & 1.00 & 1.40 & 1.61e-04 & 2.57e-02 & yes \\
+\bottomrule
+\end{tabular}
+\end{table}

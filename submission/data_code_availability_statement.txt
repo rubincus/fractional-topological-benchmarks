@@ -1,0 +1,22 @@
+Data and code availability
+
+The reproducibility package includes the LaTeX manuscript, Python source code,
+unit tests, configuration files, generated CSV benchmark outputs, LaTeX tables,
+macros, vector figures, reproducibility metadata, lockfile and CI template. The
+main regeneration commands are:
+
+python -m pytest
+python scripts/run_benchmarks.py
+
+All numerical values reported in the abstract and results sections are generated
+from scripts/run_benchmarks.py and written to paper_tables/benchmark_macros.tex.
+The CSV files under results/benchmarks/ provide the underlying tabular data for
+the manuscript tables and figures. PyTorch is used in CPU mode for the fPINN
+multi-seed and ablation benchmarks; no GPU-specific dependency is required.
+
+The current package is a local pre-submission snapshot. Before journal
+submission, the authors must upload the exact source tree to a public or
+anonymous review repository, report the frozen commit hash, archive the release
+on Zenodo/OSF or an accepted equivalent, and include a checksum manifest for the
+submitted archive. Without those identifiers, the release should not be
+described as frozen.

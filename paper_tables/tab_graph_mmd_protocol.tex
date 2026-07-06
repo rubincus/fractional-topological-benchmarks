@@ -1,0 +1,14 @@
+\begin{table}[H]
+\caption{MMD protocol for OOD graph diagnostics. Bandwidth uses the median pairwise distance on pooled z-scored invariant vectors.}
+\label{tab:graph-mmd-protocol}
+\begin{tabular}{lllrrrl}
+\toprule
+OOD ensemble & kernel & $\sigma$ & reference graphs & OOD graphs & nodes & seeds \\
+\midrule
+Barabasi-Albert & RBF & 4.41 & 36 & 12 & 48 & 1--12 \\
+sparse Erdos-Renyi & RBF & 2.89 & 36 & 12 & 48 & 1--12 \\
+path graph & RBF & 2.95 & 36 & 12 & 48 & 1--12 \\
+star graph & RBF & 4.75 & 36 & 12 & 48 & 1--12 \\
+\bottomrule
+\end{tabular}
+\end{table}

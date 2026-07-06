@@ -1,0 +1,19 @@
+\begin{table}[H]
+\caption{Scalar fPINN hyperparameters for the main multi-seed run.}
+\label{tab:fpinn-hyperparameters}
+\begin{tabular}{ll}
+\toprule
+quantity & value \\
+\midrule
+architecture & 3 hidden layers, 32 neurons per layer \\
+activation & tanh \\
+precision & float64 \\
+optimizer & Adam \\
+learning rate & 2.0e-03 \\
+collocation grid & 25 time nodes x 24 interior nodes \\
+epochs & 700 \\
+weights & $w_R=1$, $w_A=5\times10^{-2}$, hard IC/BC for the main run \\
+stopping rule & fixed epoch budget; no early stopping \\
+\bottomrule
+\end{tabular}
+\end{table}

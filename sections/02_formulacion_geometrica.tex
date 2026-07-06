@@ -1,0 +1,63 @@
+\section{Effective operator formulation and geometric scope}
+
+The geometric language used in MDFA is treated here as effective motivation, not as a closed fractional differential geometry. The validated part of the paper consists of implemented operators: a Caputo L1 time derivative, a spectral Riesz operator, and a finite-graph operator $\widehat{\Omega}^{(\alpha)}$. Metric fields, fractional connections, and curvature maps are not used as evidence for the main numerical claims.
+
+\subsection{Implemented core}
+
+The validated computational model has three layers:
+\begin{enumerate}
+  \item a time-memory operator ${}^{\mathrm{C}}D_t^\alpha$ approximated by the L1 scheme on a uniform grid;
+  \item a positive spatial operator $(-\Delta)^{s/2}$ defined by spectral functional calculus;
+  \item a finite-graph topological operator $\widehat{\Omega}^{(\alpha)}$ that is symmetric and semibounded under non-negative coefficients.
+\end{enumerate}
+In this paper, $\alpha$ is an effective computational resolution parameter. The main implementation couples a single scalar value across memory, spectral smoothing, and topological sensitivity so that the first benchmark is auditable. This is a modeling convention, not a calibrated physical law. To make this convention explicit, the computational section adds a partial diagnostic in which temporal memory $\alpha_t$, spatial fractional power $\alpha_x=s/2$, and graph order $\alpha_G$ are varied one at a time. This diagnostic does not identify independent parameters from data; it only checks whether the coupled convention is hiding obvious numerical instability.
+
+We use the following notation. When the graph is clear from context, $\widehat{\Omega}^{(\alpha)}$ denotes the implemented finite operator. When the graph must be explicit, we write $\widehat{\Omega}^{(\alpha)}_G$. For refinement families we write $\widehat{\Omega}^{(\alpha)}_h$.
+
+\subsection{Effective metric variables are not validated outputs}
+
+An effective macroscopic metric may be motivated formally by
+\begin{equation}
+  \mathcal{G}_{\mu\nu}
+  =g_{\mu\nu}
+  +\varepsilon_{\alpha}\,\mathcal{P}_{\mu\nu}[\rho,\widehat{\Omega}^{(\alpha)}],
+  \label{eq:metric-effective}
+\end{equation}
+where $\mathcal{P}_{\mu\nu}$ is a constitutive closure depending on densities or graph invariants. This manuscript does not train or validate $\mathcal{G}_{\mu\nu}$ as a dynamical spacetime field. Metric-like fields are therefore not used as figures or evidence in the main text.
+
+\subsection{Fractional curvature as a heuristic}
+
+If a metric-like connection is introduced by analogy,
+\begin{equation}
+  \Gamma^{(\alpha)\rho}_{\mu\nu}
+  =\frac{1}{2}\mathcal{G}^{\rho\lambda}
+  \left(D^\alpha_{\mu}\mathcal{G}_{\nu\lambda}
+  +D^\alpha_{\nu}\mathcal{G}_{\mu\lambda}
+  -D^\alpha_{\lambda}\mathcal{G}_{\mu\nu}\right),
+  \label{eq:fractional-christoffel}
+\end{equation}
+the associated curvature must be treated with care. The operator $D^\alpha$ is nonlocal and does not preserve the pointwise Leibniz rule. Classical differential identities therefore do not transfer automatically.
+
+\begin{observacion}[Scope of fractional curvature]
+The numerical results do not depend on computing $R^{(\alpha)}_{\mu\nu}$ or $\mathcal{R}^{(\alpha)}$. The conclusions rest on implemented discrete and spectral operators. A stronger geometric theory would require domain results, nonlocal product rules, modified Bianchi identities, and convergence to ordinary pseudo-Riemannian geometry.
+\end{observacion}
+
+For the same reason, curvature-proxy images are omitted from the validated results. They may be useful for exploratory visualization, but not for the claims tested here.
+
+\subsection{Finite topological operator}
+
+The graph operator actually used in the benchmarks is
+\begin{equation}
+  \widehat{\Omega}^{(\alpha)}_G
+  =\eta_0 I+\eta_1 L_G^{\alpha}
+  +\operatorname{diag}\!\left(\eta_2 c_{\triangle}+\eta_3 c_{\deg}\right),
+  \qquad \eta_i\ge0.
+  \label{eq:omega-implemented}
+\end{equation}
+Here $L_G^{\alpha}$ is obtained from the spectral graph Laplacian, $c_{\triangle}$ measures normalized triangle participation, and $c_{\deg}$ penalizes degree irregularity. This form is intentionally auditable. It does not imply that arbitrary holonomy-like, transport, or non-diagonal operators are stable.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.94\textwidth]{assets/fig08_topological_entanglement_operator.pdf}
+  \caption{Schematic finite-graph topological operator. Non-diagonal terms are treated only as controlled perturbations.}
+\end{figure}

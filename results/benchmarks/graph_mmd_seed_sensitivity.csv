@@ -1,0 +1,13 @@
+ood_ensemble,mmd_to_reference,mmd_kernel,mmd_bandwidth,bandwidth_rule,reference_graphs,ood_graphs,nodes,seed_range,mean_betti1,mean_degree,mean_connectivity,seed_block
+ood_barabasi_albert,0.9448087315336765,RBF,4.971290808498546,median pairwise distance on pooled z-scored features,12,4,48,1--4,45.0,3.8333333333333335,0.6305231508083344,1
+ood_erdos_renyi_sparse,0.5003930601246762,RBF,2.9525541209051203,median pairwise distance on pooled z-scored features,12,4,48,1--4,24.0,2.802083333333333,0.0,1
+ood_path,0.6366789995127449,RBF,3.1042843074703286,median pairwise distance on pooled z-scored features,12,4,48,1--4,0.0,1.9583333333333333,0.004282153522793096,1
+ood_star,1.8010825085385092,RBF,4.996442611395614,median pairwise distance on pooled z-scored features,12,4,48,1--4,0.0,1.9583333333333333,0.9999999999999708,1
+ood_barabasi_albert,0.7529893563920694,RBF,4.243775032414265,median pairwise distance on pooled z-scored features,12,4,48,5--8,45.0,3.8333333333333335,0.6698697004103132,2
+ood_erdos_renyi_sparse,0.4057406029440944,RBF,2.9808834459148335,median pairwise distance on pooled z-scored features,12,4,48,5--8,28.5,3.0,0.0,2
+ood_path,0.5661661934959128,RBF,3.1518734252380325,median pairwise distance on pooled z-scored features,12,4,48,5--8,0.0,1.9583333333333333,0.004282153522792843,2
+ood_star,1.7900025337904448,RBF,5.180372868638565,median pairwise distance on pooled z-scored features,12,4,48,5--8,0.0,1.9583333333333333,0.9999999999999748,2
+ood_barabasi_albert,0.7717086785597428,RBF,4.4699456597682135,median pairwise distance on pooled z-scored features,12,4,48,9--12,45.0,3.8333333333333335,0.7269587755441456,3
+ood_erdos_renyi_sparse,0.23004805374799742,RBF,2.9390151324202076,median pairwise distance on pooled z-scored features,12,4,48,9--12,25.25,2.8958333333333335,0.08905120180930039,3
+ood_path,0.5702795879297875,RBF,3.0949644388487156,median pairwise distance on pooled z-scored features,12,4,48,9--12,0.0,1.9583333333333333,0.004282153522792946,3
+ood_star,1.7536170511006346,RBF,4.891970690921133,median pairwise distance on pooled z-scored features,12,4,48,9--12,0.0,1.9583333333333333,0.9999999999999825,3

@@ -1,0 +1,73 @@
+\section{Scalar dynamics and spectral regularization}
+
+The full continuous MDFA field system is not solved in this version. We keep a formal template only to explain where residuals and regularizers come from. The validated numerical model is scalar and fractional.
+
+\subsection{Formal template}
+
+A possible formal action can be written as
+\begin{equation}
+  S_{\mathrm{formal}}[\mathcal{G},\psi,\bar\psi,\Omega]
+  =\int
+  \mathcal{L}_{\mathrm{formal}}
+  (\mathcal{G},\psi,\bar\psi,\Omega,K_\alpha)\,
+  \dd\nu_{\alpha,\mathcal{G}}.
+\end{equation}
+This expression is not used to produce the benchmark results. It only marks a future route toward coupled spinor-metric models.
+
+The implemented scalar residual is
+\begin{equation}
+  \mathcal{R}_{u}(x,t)
+  ={}^{\mathrm{C}}D_t^{\alpha}u
+  +(-\Delta)^{s/2}u
+  +\lambda_{\Omega}\widehat{\Omega}^{(\alpha)}u
+  -f.
+  \label{eq:scalar-residual}
+\end{equation}
+The fPINN experiments use the 1D+1 manufactured version of this residual without a trained metric, spinor field, or Graph-VAE.
+
+\subsection{Spectral damping used in UV ablations}
+
+The UV control is a spectral filter family, not a physical scale calibration. We use
+\begin{equation}
+  G_{\alpha}(k)=\frac{1}{k^2+m^2}
+  \left(1+\ell^2 k^2\right)^{-\beta_{\alpha}},
+  \qquad
+  \beta_{\alpha}=\beta_0\left(\frac{1}{\alpha}-1\right),\quad \beta_0>0.
+  \label{eq:spectral-filter}
+\end{equation}
+Here $k$ is measured against an effective cutoff scale such as $k_c$ or $k_0$. The notation does not assume calibration to an absolute physical scale.
+
+\begin{proposicion}[Tail integrability of the effective spectral filter]
+For $d,p>0$, define
+\begin{equation}
+  I_{d,p,\alpha}=\int_{\mathbb{R}^{d}}
+  \frac{(1+\ell^2 k^2)^{-\beta_{\alpha}}}{(k^2+m^2)^p}
+  \,\dd^d k.
+\end{equation}
+Then $I_{d,p,\alpha}<\infty$ if and only if
+\begin{equation}
+  2p+2\beta_{\alpha}>d.
+  \label{eq:uv-condition}
+\end{equation}
+\end{proposicion}
+\begin{proof}
+For large $k$,
+\begin{equation}
+  \frac{(1+\ell^2 k^2)^{-\beta_{\alpha}}}{(k^2+m^2)^p}
+  \sim C k^{-2\beta_{\alpha}-2p}.
+\end{equation}
+The radial measure contributes $k^{d-1}\dd k$. The tail therefore converges exactly when
+$d-1-2p-2\beta_{\alpha}<-1$, which is equivalent to \eqref{eq:uv-condition}.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig04_uv_spectral_suppression.pdf}
+  \caption{Spectral damping family used in the UV ablation. The horizontal axis is normalized by an effective cutoff scale.}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig05_fractional_memory_kernels.pdf}
+  \caption{Fractional memory kernels used in reproducible tests.}
+\end{figure}

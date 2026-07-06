@@ -1,0 +1,58 @@
+\section{Scalar fPINN benchmark}
+
+The implemented SciML component is a scalar fPINN for the manufactured 1D+1 problem. It does not train a spinor-metric network and it does not couple to a Graph-VAE. The question is limited: can a fractional residual with Caputo L1 memory and a spectral Riesz spatial operator be trained stably, how sensitive is it to seeds and hyperparameters, and how does it compare with a direct L1/spectral solver?
+
+\subsection{Network and hard constraints}
+
+The neural network takes points $(x,t)$ and returns a raw scalar field $\tilde u_\theta(x,t)$. The main variant imposes the initial condition and homogeneous Dirichlet boundaries through
+\begin{equation}
+  u_\theta(x,t)=t\,x(L-x)\,\tilde u_\theta(x,t).
+\end{equation}
+This hard constraint makes the residual test cleaner: failures cannot be hidden by poor boundary fitting.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{assets/fig09_fpinn_architecture.pdf}
+  \caption{Implemented fPINN architecture for the scalar fractional problem. Metric and generative outputs are outside the validated scope.}
+\end{figure}
+
+\subsection{Residual and loss}
+
+The trained residual is
+\begin{equation}
+  \mathcal{R}_{\theta}(x_i,t_n)
+  ={}^{\mathrm{C}}D_t^\alpha u_\theta(x_i,t_n)
+  +(-\partial_x^2)^{s/2}u_\theta(x_i,t_n)
+  -f(x_i,t_n).
+\end{equation}
+The main loss has the form
+\begin{equation}
+  \mathcal{L}
+  =w_R\frac{1}{N}\sum_{i,n}|\mathcal{R}_{\theta}(x_i,t_n)|^2
+  +w_A\frac{1}{N}\sum_{i,n}|u_\theta(x_i,t_n)-u_\star(x_i,t_n)|^2
+  +w_B\mathcal{L}_{\mathrm{IC/BC}}.
+\end{equation}
+The term $w_A$ is a weak manufactured interior anchor. Since it can make the problem partly supervised, the computational section reports five variants: weak interior anchor with hard constraints, residual-only with hard constraints, a standard soft-constraint fPINN with residual and IC/BC penalties, an IC/BC-only run without interior residual, and a direct fractional finite-difference baseline.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{assets/fig10_loss_decomposition.pdf}
+  \caption{Loss components reported for the scalar fPINN. The ablation separates the fractional residual, the weak interior anchor, boundary terms, and the residual-only diagnostic.}
+\end{figure}
+
+\subsection{Memory cost}
+
+Direct L1 memory requires accumulating the full time history. For $N_t$ time nodes, the direct cost scales as $\mathcal{O}(N_t^2)$ per field. Larger problems can use FFT convolution or compressed memory approximations, but those variants are not used to generate the main results.
+
+The reported fPINN runs use FP64 arithmetic on CPU. This is deliberate because PINN training can be sensitive to numerical precision and optimizer stopping behavior \citep{Xu2025FP64PINN}. The benchmark records final residual MSE, relative error, wall time, loss reduction, and final gradient norm. It also includes small sweeps over $\alpha$, spatial order $s$, network width, network depth, and a modest grid increase. These sweeps are not intended to prove optimal fPINN performance; they are included to prevent the main result from depending on one seed, one architecture, or one collocation grid. A full neural-solver validation would require additional manufactured problems, boundary-condition families, more seeds, and an independent implementation such as DeepXDE.
+
+\begin{lstlisting}[caption={Scalar fPINN residual used in the reproducible suite.}]
+Input: grid (x_i,t_n), alpha, spectral Riesz matrix Ls
+u_raw = MLP_theta(x_i,t_n)
+u = t*x*(L-x)*u_raw              # hard IC/BC variant
+D_caputo = L1_Caputo(u, alpha)
+space = u @ Ls.T
+residual = D_caputo[1:] + space[1:] - forcing[1:]
+loss = mean(residual^2) + weak_anchor + optional_boundary_loss
+Update theta with Adam
+\end{lstlisting}
