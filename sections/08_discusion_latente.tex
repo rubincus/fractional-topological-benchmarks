@@ -1,10 +1,10 @@
 \section{Latent-space interpretation and risks}
 
-The most delicate computational hypothesis is that a learned latent space could represent graph families without destroying important invariants. This paper does not make that claim. It treats latent variables as future statistical compression coordinates.
+The most delicate computational hypothesis is that a learned latent space could represent graph families without destroying important invariants. This manuscript treats latent variables as future statistical compression coordinates and defines the invariant-preservation requirements that such a model would need to satisfy.
 
 \subsection{Graph-VAE as future compression}
 
-A future Graph-VAE should not be judged only by reconstruction loss. It must also preserve invariants. A useful latent chart should satisfy
+A future Graph-VAE should be judged by reconstruction quality and invariant preservation. A useful latent chart should satisfy
 \begin{equation}
   G_1\sim_{\varepsilon}G_2
   \quad\Longrightarrow\quad
@@ -12,10 +12,10 @@ A future Graph-VAE should not be judged only by reconstruction loss. It must als
   \left|E_{\alpha}(G_1)-E_{\alpha}(G_2)\right|<\varepsilon_E,\quad
   \left|\lambda_2(L_{G_1})-\lambda_2(L_{G_2})\right|<\varepsilon_{\lambda}.
 \end{equation}
-Until this is tested with multiple seeds, OOD diagnostics, and invariant errors, a Graph-VAE cannot support physical claims.
+Multiple seeds, OOD diagnostics, and invariant-error reports would be required before a Graph-VAE could support claims beyond compression.
 
 \subsection{Risks and rejection conditions}
 
-The main risks are over-regularization, prior dependence, poor identifiability of $\alpha$, and failure of the classical limit. The framework should be rejected or downgraded if $\alpha\to1$ does not recover the baseline, if UV improvement disappears against an equivalent cutoff, if graph refinement fails, if $\widehat{\Omega}^{(\alpha)}$ loses semiboundedness on admissible graphs, or if the fPINN works only with a manufactured interior anchor.
+The main risks are over-regularization, prior dependence, poor identifiability of $\alpha$, and failure of the classical limit. The framework should be rejected or downgraded if $\alpha\to1$ does not recover the baseline, if UV improvement disappears against an equivalent cutoff, if graph refinement fails, if $\widehat{\Omega}^{(\alpha)}$ loses semiboundedness on admissible graphs, or if the fPINN depends on a manufactured interior anchor.
 
 These rejection conditions are part of the contribution. They make the framework falsifiable rather than rhetorical.

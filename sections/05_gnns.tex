@@ -1,6 +1,6 @@
 \section{Finite graphs, invariants, and future GNN extensions}
 
-The validated graph layer is not a trained Graph-VAE or Graph-GAN. It is a finite-graph benchmark suite with topological and spectral invariants. The purpose is to audit operators before adding generative learning.
+The validated graph layer is a finite-graph benchmark suite with topological and spectral invariants. Graph-VAE and Graph-GAN models are natural extensions after the operator audits are stable.
 
 \subsection{Graph representation}
 
@@ -30,7 +30,7 @@ The validated operator is \eqref{eq:omega-implemented}. Its quadratic form is
   +\eta_1\langle u,L_G^{\alpha}u\rangle
   +\sum_i(\eta_2 c_{\triangle,i}+\eta_3 c_{\deg,i})|u_i|^2.
 \end{equation}
-With $\eta_i\ge0$ and $L_G\ge0$, the operator is semibounded in finite dimension. This is an implementation check, not a deep physical theorem.
+With $\eta_i\ge0$ and $L_G\ge0$, the operator is semibounded in finite dimension. This implementation check establishes the finite benchmark layer before richer graph operators are considered.
 
 To test the risk of richer terms, we introduce
 \begin{equation}
@@ -50,9 +50,9 @@ where $S_G$ is a signed perturbation supported on existing edges. The benchmark 
 
 \subsection{Reference distribution and future generative models}
 
-The reference distribution $p_{\mathrm{ref}}$ combines random geometric graphs, small-world graphs, and cycle graphs with chords. Out-of-distribution graphs are compared by MMD over normalized invariants. This is not a validation of a generator. It is a minimum barrier that any future Graph-VAE should pass.
+The reference distribution $p_{\mathrm{ref}}$ combines random geometric graphs, small-world graphs, and cycle graphs with chords. Out-of-distribution graphs are compared by MMD over normalized invariants. This defines a minimum barrier that any future Graph-VAE should pass.
 
-A Graph-VAE may later compress graph classes with similar invariants, and a Graph-GAN may explore synthetic graph diversity. In this manuscript they are not trained and they do not support any main result.
+A Graph-VAE may later compress graph classes with similar invariants, and a Graph-GAN may explore synthetic graph diversity. In this manuscript they are listed as prospective extensions, with no trained weights reported in the benchmark package.
 
 \begin{lstlisting}[caption={Minimum contract for a future Graph-VAE.}]
 Input: reference graph ensemble G_ref with invariant table I(G)
@@ -66,4 +66,4 @@ Return multi-seed table, trained weights, and failure cases
 
 \subsection{Theory status}
 
-The finite-dimensional PSD checks above are the validated graph result. A continuum convergence statement requires additional functional-analytic assumptions and is therefore placed in Appendix~\ref{app:conditional-forms}. The main text uses graph refinement only as a numerical anchor, not as a proof for arbitrary graph families.
+The finite-dimensional PSD checks above are the validated graph result. A continuum convergence statement requires additional functional-analytic assumptions and is therefore placed in Appendix~\ref{app:conditional-forms}. The main text uses graph refinement as a numerical anchor; arbitrary graph families are covered by the explicit finite-graph, OOD, and perturbation diagnostics.

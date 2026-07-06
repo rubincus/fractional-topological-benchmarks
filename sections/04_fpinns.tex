@@ -1,6 +1,6 @@
 \section{Scalar fPINN benchmark}
 
-The implemented SciML component is a scalar fPINN for the manufactured 1D+1 problem. It does not train a spinor-metric network and it does not couple to a Graph-VAE. The question is limited: can a fractional residual with Caputo L1 memory and a spectral Riesz spatial operator be trained stably, how sensitive is it to seeds and hyperparameters, and how does it compare with a direct L1/spectral solver?
+The implemented SciML component is a scalar fPINN for the manufactured 1D+1 problem. The benchmark asks whether a fractional residual with Caputo L1 memory and a spectral Riesz spatial operator can be trained stably, how sensitive it is to seeds and hyperparameters, and how it compares with a direct L1/spectral solver. Spinor-metric networks and Graph-VAE coupling are reserved for later extensions.
 
 \subsection{Network and hard constraints}
 
@@ -44,7 +44,7 @@ The term $w_A$ is a weak manufactured interior anchor. Since it can make the pro
 
 Direct L1 memory requires accumulating the full time history. For $N_t$ time nodes, the direct cost scales as $\mathcal{O}(N_t^2)$ per field. Larger problems can use FFT convolution or compressed memory approximations, but those variants are not used to generate the main results.
 
-The reported fPINN runs use FP64 arithmetic on CPU. This is deliberate because PINN training can be sensitive to numerical precision and optimizer stopping behavior \citep{Xu2025FP64PINN}. The benchmark records final residual MSE, relative error, wall time, loss reduction, and final gradient norm. It also includes small sweeps over $\alpha$, spatial order $s$, network width, network depth, and a modest grid increase. These sweeps are not intended to prove optimal fPINN performance; they are included to prevent the main result from depending on one seed, one architecture, or one collocation grid. A full neural-solver validation would require additional manufactured problems, boundary-condition families, more seeds, and an independent implementation such as DeepXDE.
+The reported fPINN runs use FP64 arithmetic on CPU because PINN training can be sensitive to numerical precision and optimizer stopping behavior \citep{Xu2025FP64PINN}. The benchmark records final residual MSE, relative error, wall time, loss reduction, and final gradient norm. It also includes robustness checks over $\alpha$, spatial order $s$, network width, network depth, and a modest grid increase. These checks reduce dependence on one seed, one architecture, or one collocation grid. A full neural-solver validation would add further manufactured problems, boundary-condition families, more seeds, and an independent implementation such as DeepXDE.
 
 \begin{lstlisting}[caption={Scalar fPINN residual used in the reproducible suite.}]
 Input: grid (x_i,t_n), alpha, spectral Riesz matrix Ls

@@ -1,6 +1,6 @@
 \section{Scalar dynamics and spectral regularization}
 
-The full continuous MDFA field system is not solved in this version. We keep a formal template only to explain where residuals and regularizers come from. The validated numerical model is scalar and fractional.
+The continuous MDFA field template is used here to motivate residuals and regularizers. The validated numerical model in this manuscript is scalar and fractional.
 
 \subsection{Formal template}
 
@@ -12,7 +12,7 @@ A possible formal action can be written as
   (\mathcal{G},\psi,\bar\psi,\Omega,K_\alpha)\,
   \dd\nu_{\alpha,\mathcal{G}}.
 \end{equation}
-This expression is not used to produce the benchmark results. It only marks a future route toward coupled spinor-metric models.
+This expression marks a future route toward coupled spinor-metric models; the reported benchmark results are produced by the scalar fractional residual described below.
 
 The implemented scalar residual is
 \begin{equation}
@@ -35,7 +35,7 @@ The UV control is a spectral filter family, not a physical scale calibration. We
   \beta_{\alpha}=\beta_0\left(\frac{1}{\alpha}-1\right),\quad \beta_0>0.
   \label{eq:spectral-filter}
 \end{equation}
-Here $k$ is measured against an effective cutoff scale such as $k_c$ or $k_0$. The notation does not assume calibration to an absolute physical scale.
+Here $k$ is measured against an effective cutoff scale such as $k_c$ or $k_0$, so the notation remains independent of any absolute physical calibration.
 
 \begin{proposicion}[Tail integrability of the effective spectral filter]
 For $d,p>0$, define

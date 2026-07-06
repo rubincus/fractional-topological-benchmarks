@@ -1,6 +1,6 @@
 \section{Computational benchmarks}
 
-The numerical phase is a protocol for validation and falsification. The goal is not to simulate a complete cosmology. The goal is to verify that the implemented operators satisfy basic consistency, stability, and baseline-comparison tests before they are used inside SciML or future graph-generative modules.
+The numerical phase is a protocol for validation and falsification. It verifies that the implemented operators satisfy consistency, stability, and baseline-comparison tests before they are used inside SciML or future graph-generative modules.
 
 \begin{lstlisting}[caption={Full benchmark and table regeneration.}]
 python scripts/run_benchmarks.py
@@ -40,12 +40,12 @@ with homogeneous Dirichlet boundary conditions and an exact source. The higher-d
 \begin{equation}
   {}^{\mathrm{C}}D_t^{\alpha}u(\mathbf{x},t)+(-\Delta)^{s/2}u(\mathbf{x},t)=f(\mathbf{x},t).
 \end{equation}
-This is not a closed coupled spacetime field simulation. It is a manufactured scalar test in three spatial dimensions plus time, included only to check tensor-product assembly and modal scaling.
+This higher-dimensional case is a manufactured scalar test in three spatial dimensions plus time. It checks tensor-product assembly and modal scaling before any closed coupled spacetime field simulation is attempted.
 
 \input{paper_tables/tab_fractional_diffusion}
 \input{paper_tables/tab_fractional_diffusion_3d}
 
-To avoid validating only one convenient parameter point, we also run a direct-solver stress test over several memory orders and spatial fractional orders. This test is deliberately non-neural: it checks whether the deterministic L1/spectral reference remains stable across the parameter region used to interpret the fPINN and UV/IR experiments.
+We also run a direct-solver stress test over several memory orders and spatial fractional orders. This non-neural test checks whether the deterministic L1/spectral reference remains stable across the parameter region used to interpret the fPINN and UV/IR experiments.
 
 \input{paper_tables/tab_solver_parameter_sweep}
 
@@ -133,7 +133,7 @@ and UV suppression is $10\log_{10}(E_{\mathrm{UV}}(1)/E_{\mathrm{UV}}(F))$. The 
   \caption{Admissible parameter region for the UV/IR sweep.}
 \end{figure}
 
-A fixed cutoff is then calibrated to match the UV energy of MDFA at each $\alpha$. This is a deliberately strict control: if the cutoff obtains the same UV suppression with lower IR distortion, MDFA should not be claimed to be a superior pure spectral filter.
+A fixed cutoff is then calibrated to match the UV energy of MDFA at each $\alpha$. This strict control tests whether the same UV suppression can be obtained with lower IR distortion by a simpler spectral baseline.
 
 \input{paper_tables/tab_equivalent_cutoff}
 
