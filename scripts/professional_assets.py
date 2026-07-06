@@ -1,4 +1,4 @@
-"""Professional, reproducible vector assets for the MDFA manuscript."""
+"""Professional vector assets for the MDFA manuscript."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ def _pipeline(path: Path) -> None:
     ax.axis("off")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    ax.text(0.02, 0.94, "Reproducible MDFA/SciML workflow", fontsize=13, weight="bold", color=INK)
+    ax.text(0.02, 0.94, "MDFA/SciML audit workflow", fontsize=13, weight="bold", color=INK)
     top = [
         (0.04, "formal\nhypotheses", BLUE),
         (0.28, "fractional\noperators", TEAL),
@@ -115,7 +115,7 @@ def _bottleneck(path: Path) -> None:
         (0.62, 0.66, "bounded\nphysical claims", "#F5E6E6"),
         (0.06, 0.28, "fractional\noperator", "#E7F1FA"),
         (0.34, 0.28, "finite-graph\nregularizer", "#EAF6F3"),
-        (0.62, 0.28, "reproducible\nbenchmarks", "#FBF1DD"),
+        (0.62, 0.28, "benchmark\noutputs", "#FBF1DD"),
     ]
     for x, y, text, color in labels:
         _box(ax, x, y, 0.22, 0.15, text, color)
@@ -174,7 +174,7 @@ def _fractional_memory_kernels(path: Path) -> None:
         ax.plot(tau, kernel, linewidth=2.0, color=color, label=fr"$\alpha={alpha:.2f}$")
     ax.set_xlabel(r"normalized time lag $\tau/T$")
     ax.set_ylabel("normalized memory weight")
-    ax.set_title("Fractional memory kernels used in reproducible tests")
+    ax.set_title("Fractional memory kernels used in benchmark tests")
     ax.grid(True, alpha=0.7)
     ax.legend(frameon=False)
     _save(fig, path)

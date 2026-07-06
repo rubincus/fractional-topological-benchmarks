@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\caption{Positioning against related numerical and SciML approaches.}
+\label{tab:related-work-positioning}
+\small
+\begin{tabular}{p{0.20\textwidth}p{0.25\textwidth}p{0.26\textwidth}p{0.18\textwidth}}
+\toprule
+\textbf{Approach} & \textbf{Validated strength} & \textbf{Gap for this manuscript} & \textbf{Role here} \\
+\midrule
+Classical L1 fractional solvers & Accurate manufactured fractional diffusion baselines & Do not audit graph penalties or SciML residual modules & Primary accuracy baseline \\
+fPINNs and DeepXDE-style solvers & Flexible residual training for fractional and PDE problems & Need stronger campaigns before claiming competitive neural performance & Internal residual-training check; external comparator remains future work \\
+FNO, DeepONet, neural operators & Learn solution maps and scalable surrogates & Require training distributions and do not by themselves test operator positivity or UV/IR trade-offs & Future surrogate class, not current claim \\
+Graph PDE and mesh neural solvers & Learn dynamics on irregular domains and graphs & Do not replace finite positivity, perturbation, and refinement audits of $\widehat{\Omega}^{(\alpha)}$ & Context for future graph learning \\
+Classical spectral filters & Strong UV/IR controls with transparent Pareto behavior & Do not include fractional memory or graph penalties & Required negative baseline \\
+Reproducibility standards & Provide archiving, CI, environments, and traceability & Do not define numerical rejection tests for a nonlocal operator family & Packaging and submission contract \\
+\bottomrule
+\end{tabular}
+\end{table}

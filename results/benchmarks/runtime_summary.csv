@@ -1,27 +1,29 @@
 block,seconds
-professional assets,3.3489896999999473
-Caputo manufactured derivative,0.00462849999894388
-Riesz eigenfunction benchmark,0.0032269000002997927
-Omega graph sweep,0.0996713999993517
-graph reference metrics,0.021026800000981893
-graph protocol table,0.00013449999823933467
-graph family summary,0.022361799998179777
-graph size sensitivity,0.947732000000542
-spectral ablation,0.005462000000989065
-spectral parameter sweep,0.03071030000137398
-equivalent cutoff control,0.021751699998276308
-graph OOD diagnostics,0.04333230000338517
-graph MMD seed sensitivity,0.05381389999820385
-1D+1 manufactured solver,0.03277019999950426
-separable scalar three-dimensional solver,0.03218579999884241
-graph refinement,0.004296200000680983
-Omega non-diagonal perturbation,0.029223100002127467
-spectral dimension anchors,0.002207300000009127
-spectral Pareto points,0.0483749999984866
-spectral Pareto summary,0.0017360999991069548
-UV/IR budget sensitivity,0.005486699999892153
-alpha decoupling ablation,0.01905839999744785
-fPINN ablation,111.76985650000279
-fPINN alpha/s sensitivity,86.56401740000001
-fPINN architecture sweep,82.38716900000145
-fPINN grid sensitivity,86.40956789999836
+professional assets,3.995292400002654
+Caputo manufactured derivative,0.004847899996093474
+Riesz eigenfunction benchmark,0.0035960999957751483
+Omega graph sweep,0.09754680000332883
+graph reference metrics,0.020915399996738415
+graph protocol table,0.00014730000111740083
+graph family summary,0.023520499998994637
+graph size sensitivity,1.0046108000024105
+spectral ablation,0.004903699998976663
+spectral parameter sweep,0.028675399997155182
+equivalent cutoff control,0.02133260000118753
+graph OOD diagnostics,0.04198499999620253
+graph MMD seed sensitivity,0.05347020000044722
+1D+1 manufactured solver,0.03242150000005495
+separable scalar three-dimensional solver,0.03100090000225464
+direct solver alpha/s stress test,0.2828358999977354
+graph refinement,0.003942600000300445
+graph refinement alpha sweep,0.01125579999643378
+Omega non-diagonal perturbation,0.02980270000261953
+spectral dimension anchors,0.0023975000003702007
+spectral Pareto points,0.04870540000410983
+spectral Pareto summary,0.0016366999989259057
+UV/IR budget sensitivity,0.004428399995958898
+alpha decoupling ablation,0.01887880000140285
+fPINN ablation,106.92908410000382
+fPINN alpha/s sensitivity,70.2290226000041
+fPINN architecture sweep,31.556816500000423
+fPINN grid sensitivity,30.344845100000384

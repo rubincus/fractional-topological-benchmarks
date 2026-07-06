@@ -23,6 +23,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe scripts\run_benchmarks.py
+.\.venv\Scripts\python.exe scripts\write_manifest.py
 ```
 
 Linux/macOS:
@@ -33,6 +34,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pytest
 python scripts/run_benchmarks.py
+python scripts/write_manifest.py
 ```
 
 ## Test tolerances
@@ -46,18 +48,18 @@ python scripts/run_benchmarks.py
 - Omega non-diagonal audit: PSD at zero perturbation and observed PSD loss at strong signed perturbation.
 - Graph-family protocol: graph counts, node counts, generation parameters, seeds and invariant normalization must be exported.
 - fPINN benchmark: mean relative error below `1.5e-2`, standard deviation and confidence interval reported, and direct L1 comparison required.
-- fPINN sensitivity: at least one sweep over `alpha`, spatial order, depth or width must be exported with finite metrics.
+- fPINN robustness checks: at least one sweep over `alpha`, spatial order, depth or width must be exported with finite metrics.
 
 ## External archive requirements
 
-- A public or anonymous review URL must point to the exact submitted repository.
+- Repository URL: https://github.com/rubincus/fractional-topological-benchmarks
 - A frozen commit hash must be reported in the manuscript and cover the submitted source tree.
 - A Zenodo/OSF DOI, or the journal's accepted equivalent, must be minted for the submitted release.
-- A checksum manifest for the release archive must be included.
+- Checksum manifests must be generated with `python scripts/write_manifest.py`.
 - License: code under MIT; manuscript and figures under CC-BY-4.0 unless journal policy supersedes it.
 - CI: `.github/workflows/ci.yml` included for Ubuntu CPU reproduction.
 
-If the review URL, commit hash and DOI are absent, the package is a local
+If the exact commit hash, DOI and checksums are absent, the package is a
 pre-submission snapshot and should not be described as journal-ready.
 
 ## Expected runtime

@@ -35,7 +35,9 @@ from mdfa.benchmarks import (
     fpinn_sensitivity_benchmark,
     fractional_diffusion_3d_manufactured,
     fractional_diffusion_manufactured,
+    fractional_diffusion_parameter_sweep,
     graph_family_summary,
+    graph_refinement_alpha_sweep,
     graph_refinement_convergence,
     graph_mmd_seed_sensitivity,
     graph_ood_diagnostics,
@@ -133,7 +135,9 @@ def _write_summary_macros(
     ood: pd.DataFrame,
     diffusion: pd.DataFrame,
     diffusion3d: pd.DataFrame,
+    solver_parameter_sweep: pd.DataFrame,
     refinement: pd.DataFrame,
+    graph_refinement_alpha: pd.DataFrame,
     omega_perturb: pd.DataFrame,
     spectral_dim: pd.DataFrame,
     pareto_summary: pd.DataFrame,
@@ -175,8 +179,13 @@ def _write_summary_macros(
     diffusion_error = float(diffusion["field_l2_error"].iloc[-1])
     diffusion3d_order = float(diffusion3d["empirical_order"].dropna().iloc[-1])
     diffusion3d_error = float(diffusion3d["field_l2_error"].iloc[-1])
+    solver_sweep_min_order = float(solver_parameter_sweep["observed_order"].min())
+    solver_sweep_max_defect = float(solver_parameter_sweep["order_defect"].max())
+    solver_sweep_max_error = float(solver_parameter_sweep["final_l2_error"].max())
     refinement_order = float(refinement["empirical_order"].dropna().iloc[-1])
     refinement_error = float(refinement["max_relative_eigen_error"].iloc[-1])
+    graph_alpha_min_order = float(graph_refinement_alpha["observed_order"].min())
+    graph_alpha_max_error = float(graph_refinement_alpha["final_max_relative_error"].max())
     omega_failed = omega_perturb[~omega_perturb["psd"]]
     first_omega_loss = float(omega_failed["strength"].min()) if not omega_failed.empty else float("nan")
     omega_psd_1e2 = float(
@@ -236,8 +245,13 @@ def _write_summary_macros(
             rf"\newcommand{{\MDFADiffusionError}}{{{diffusion_error:.2e}}}",
             rf"\newcommand{{\MDFAThreeDOrder}}{{{diffusion3d_order:.2f}}}",
             rf"\newcommand{{\MDFAThreeDError}}{{{diffusion3d_error:.2e}}}",
+            rf"\newcommand{{\MDFASolverSweepMinOrder}}{{{solver_sweep_min_order:.2f}}}",
+            rf"\newcommand{{\MDFASolverSweepMaxDefect}}{{{solver_sweep_max_defect:.2f}}}",
+            rf"\newcommand{{\MDFASolverSweepMaxError}}{{{solver_sweep_max_error:.2e}}}",
             rf"\newcommand{{\MDFAGraphRefinementOrder}}{{{refinement_order:.2f}}}",
             rf"\newcommand{{\MDFAGraphRefinementError}}{{{refinement_error:.2e}}}",
+            rf"\newcommand{{\MDFAGraphAlphaMinOrder}}{{{graph_alpha_min_order:.2f}}}",
+            rf"\newcommand{{\MDFAGraphAlphaMaxError}}{{{graph_alpha_max_error:.2e}}}",
             rf"\newcommand{{\MDFAOmegaPerturbFirstLoss}}{{{sci_math(first_omega_loss)}}}",
             rf"\newcommand{{\MDFAOmegaPerturbPSDRateAtOneEMinusTwo}}{{{100.0 * omega_psd_1e2:.0f}\%}}",
             rf"\newcommand{{\MDFAOmegaPerturbWorstMin}}{{{omega_perturb_worst:.2e}}}",
@@ -885,7 +899,7 @@ def _write_latex_tables(
         sensitivity_path,
         index=False,
         escape=False,
-        caption="fPINN sensitivity to fractional memory order $\\alpha$ and spatial order $s$.",
+        caption="fPINN robustness check over fractional memory order $\\alpha$ and spatial order $s$.",
         label="tab:fpinn-sensitivity",
     )
     force_here(sensitivity_path)
@@ -925,7 +939,7 @@ def _write_latex_tables(
         architecture_path,
         index=False,
         escape=False,
-        caption="fPINN architecture sensitivity for the scalar manufactured benchmark.",
+        caption="fPINN architecture robustness check for the scalar manufactured benchmark.",
         label="tab:fpinn-architecture",
     )
     force_here(architecture_path)
@@ -991,6 +1005,8 @@ def _write_additional_latex_tables(
     uv_budget: pd.DataFrame,
     graph_mmd_seed: pd.DataFrame,
     alpha_decoupling: pd.DataFrame,
+    solver_parameter_sweep: pd.DataFrame,
+    graph_refinement_alpha: pd.DataFrame,
     fpinn_grid: pd.DataFrame,
     ood: pd.DataFrame,
     out: Path,
@@ -1102,6 +1118,63 @@ def _write_additional_latex_tables(
     )
     force_here(table_path)
 
+    solver_sweep = solver_parameter_sweep.copy()
+    for col in ["alpha", "space_order", "expected_l1_order", "observed_order", "order_defect"]:
+        solver_sweep[col] = solver_sweep[col].map(lambda x: f"{x:.2f}")
+    for col in ["final_l2_error", "final_max_abs_error"]:
+        solver_sweep[col] = solver_sweep[col].map(lambda x: f"{x:.2e}")
+    solver_sweep = solver_sweep[[
+        "alpha",
+        "space_order",
+        "expected_l1_order",
+        "observed_order",
+        "order_defect",
+        "final_l2_error",
+        "finest_time_steps",
+    ]].rename(
+        columns={
+            "alpha": "$\\alpha_t$",
+            "space_order": "$s$",
+            "expected_l1_order": "expected order",
+            "observed_order": "observed order",
+            "order_defect": "defect",
+            "final_l2_error": "final $L_2$",
+            "finest_time_steps": "$N_t$",
+        }
+    )
+    table_path = out / "tab_solver_parameter_sweep.tex"
+    solver_sweep.to_latex(
+        table_path,
+        index=False,
+        escape=False,
+        caption="Direct L1/spectral solver stress test across memory and spatial orders.",
+        label="tab:solver-parameter-sweep",
+    )
+    force_here(table_path)
+
+    graph_alpha = graph_refinement_alpha.copy()
+    graph_alpha["alpha_g"] = graph_alpha["alpha_g"].map(lambda x: f"{x:.2f}")
+    graph_alpha["observed_order"] = graph_alpha["observed_order"].map(lambda x: f"{x:.2f}")
+    graph_alpha["final_max_relative_error"] = graph_alpha["final_max_relative_error"].map(lambda x: f"{x:.2e}")
+    graph_alpha = graph_alpha.rename(
+        columns={
+            "alpha_g": "$\\alpha_G$",
+            "observed_order": "observed order",
+            "final_max_relative_error": "final max rel. error",
+            "final_nodes": "finest $|V|$",
+            "modes_checked": "modes",
+        }
+    )
+    table_path = out / "tab_graph_refinement_alpha_sweep.tex"
+    graph_alpha.to_latex(
+        table_path,
+        index=False,
+        escape=False,
+        caption="Cycle-graph refinement stress test across graph fractional orders.",
+        label="tab:graph-refinement-alpha-sweep",
+    )
+    force_here(table_path)
+
     alpha_table = alpha_decoupling.copy()
     for col in ["alpha_t", "alpha_x", "alpha_g", "space_order_s"]:
         alpha_table[col] = alpha_table[col].map(lambda x: f"{x:.2f}")
@@ -1170,7 +1243,7 @@ def _write_additional_latex_tables(
         table_path,
         index=False,
         escape=False,
-        caption="Scalar fPINN sensitivity to a modest grid increase.",
+        caption="Scalar fPINN grid robustness check under a modest resolution increase.",
         label="tab:fpinn-grid-sensitivity",
     )
     force_here(table_path)
@@ -1552,7 +1625,9 @@ def run(out: Path, figures: Path, tables: Path) -> None:
     graph_mmd_seed = timed("graph MMD seed sensitivity", graph_mmd_seed_sensitivity)
     diffusion = timed("1D+1 manufactured solver", fractional_diffusion_manufactured)
     diffusion3d = timed("separable scalar three-dimensional solver", fractional_diffusion_3d_manufactured)
+    solver_parameter_sweep = timed("direct solver alpha/s stress test", fractional_diffusion_parameter_sweep)
     refinement = timed("graph refinement", graph_refinement_convergence)
+    graph_refinement_alpha = timed("graph refinement alpha sweep", graph_refinement_alpha_sweep)
     omega_perturb = timed("Omega non-diagonal perturbation", omega_nondiagonal_perturbation_sweep)
     spectral_dim = timed("spectral dimension anchors", spectral_dimension_anchors)
     pareto = timed("spectral Pareto points", spectral_pareto_points)
@@ -1581,7 +1656,9 @@ def run(out: Path, figures: Path, tables: Path) -> None:
     graph_mmd_seed.to_csv(out / "graph_mmd_seed_sensitivity.csv", index=False)
     diffusion.to_csv(out / "fractional_diffusion_manufactured.csv", index=False)
     diffusion3d.to_csv(out / "fractional_diffusion_3d_manufactured.csv", index=False)
+    solver_parameter_sweep.to_csv(out / "solver_parameter_sweep.csv", index=False)
     refinement.to_csv(out / "graph_refinement_convergence.csv", index=False)
+    graph_refinement_alpha.to_csv(out / "graph_refinement_alpha_sweep.csv", index=False)
     omega_perturb.to_csv(out / "omega_nondiagonal_perturbation.csv", index=False)
     spectral_dim.to_csv(out / "spectral_dimension_anchors.csv", index=False)
     pareto.to_csv(out / "spectral_pareto_points.csv", index=False)
@@ -1607,7 +1684,9 @@ def run(out: Path, figures: Path, tables: Path) -> None:
         ood,
         diffusion,
         diffusion3d,
+        solver_parameter_sweep,
         refinement,
+        graph_refinement_alpha,
         omega_perturb,
         spectral_dim,
         pareto_summary,
@@ -1648,6 +1727,8 @@ def run(out: Path, figures: Path, tables: Path) -> None:
         uv_budget_sensitivity,
         graph_mmd_seed,
         alpha_decoupling,
+        solver_parameter_sweep,
+        graph_refinement_alpha,
         fpinn_grid,
         ood,
         tables,

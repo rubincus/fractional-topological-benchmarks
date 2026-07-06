@@ -208,6 +208,63 @@ def graph_refinement_convergence(
     return pd.DataFrame(rows)
 
 
+def fractional_diffusion_parameter_sweep(
+    alpha_values: tuple[float, ...] = (0.45, 0.65, 0.85),
+    space_orders: tuple[float, ...] = (1.2, 1.4, 1.8),
+    time_steps: tuple[int, ...] = (128, 256, 512),
+    space_nodes: int = 128,
+) -> pd.DataFrame:
+    """Convergence stress test across fractional memory and spatial orders."""
+
+    rows: list[dict[str, float]] = []
+    for alpha in alpha_values:
+        for space_order in space_orders:
+            run = fractional_diffusion_manufactured(
+                alpha=alpha,
+                space_order=space_order,
+                time_steps=time_steps,
+                space_nodes=space_nodes,
+            )
+            final = run.iloc[-1]
+            rows.append(
+                {
+                    "alpha": float(alpha),
+                    "space_order": float(space_order),
+                    "expected_l1_order": float(2.0 - alpha),
+                    "observed_order": float(final["empirical_order"]),
+                    "order_defect": float(abs(final["empirical_order"] - (2.0 - alpha))),
+                    "final_l2_error": float(final["field_l2_error"]),
+                    "final_max_abs_error": float(final["max_abs_error"]),
+                    "finest_time_steps": int(final["intervals"]),
+                    "space_nodes": int(space_nodes),
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def graph_refinement_alpha_sweep(
+    alpha_values: tuple[float, ...] = (0.50, 0.75, 1.00),
+    sizes: tuple[int, ...] = (32, 48, 64, 96, 128, 192),
+    modes: tuple[int, ...] = (1, 2, 3),
+) -> pd.DataFrame:
+    """Cycle-graph refinement stress test over several graph fractional orders."""
+
+    rows: list[dict[str, float | int]] = []
+    for alpha in alpha_values:
+        run = graph_refinement_convergence(alpha=alpha, sizes=sizes, modes=modes)
+        final = run.iloc[-1]
+        rows.append(
+            {
+                "alpha_g": float(alpha),
+                "observed_order": float(final["empirical_order"]),
+                "final_max_relative_error": float(final["max_relative_eigen_error"]),
+                "final_nodes": int(final["nodes"]),
+                "modes_checked": int(len(modes)),
+            }
+        )
+    return pd.DataFrame(rows)
+
+
 def _cycle_laplacian_eigenvalues(nodes: int) -> np.ndarray:
     adjacency = nx.to_numpy_array(nx.cycle_graph(nodes), dtype=float)
     h = 1.0 / nodes

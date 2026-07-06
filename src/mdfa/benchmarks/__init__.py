@@ -27,6 +27,8 @@ from .robustness import (
 from .simulation_cases import (
     fractional_diffusion_manufactured,
     fractional_diffusion_3d_manufactured,
+    fractional_diffusion_parameter_sweep,
+    graph_refinement_alpha_sweep,
     graph_refinement_convergence,
     omega_nondiagonal_perturbation_sweep,
     spectral_dimension_anchors,
@@ -48,6 +50,8 @@ __all__ = [
     "fpinn_sensitivity_benchmark",
     "fractional_diffusion_3d_manufactured",
     "fractional_diffusion_manufactured",
+    "fractional_diffusion_parameter_sweep",
+    "graph_refinement_alpha_sweep",
     "graph_refinement_convergence",
     "graph_ood_diagnostics",
     "graph_mmd_seed_sensitivity",

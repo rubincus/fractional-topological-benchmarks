@@ -1,0 +1,19 @@
+\begin{table}[H]
+\caption{Direct L1/spectral solver stress test across memory and spatial orders.}
+\label{tab:solver-parameter-sweep}
+\begin{tabular}{llllllr}
+\toprule
+$\alpha_t$ & $s$ & expected order & observed order & defect & final $L_2$ & $N_t$ \\
+\midrule
+0.45 & 1.20 & 1.55 & 1.53 & 0.02 & 6.07e-06 & 512 \\
+0.45 & 1.40 & 1.55 & 1.53 & 0.02 & 5.10e-06 & 512 \\
+0.45 & 1.80 & 1.55 & 1.53 & 0.02 & 3.51e-06 & 512 \\
+0.65 & 1.20 & 1.35 & 1.34 & 0.01 & 2.95e-05 & 512 \\
+0.65 & 1.40 & 1.35 & 1.34 & 0.01 & 2.50e-05 & 512 \\
+0.65 & 1.80 & 1.35 & 1.34 & 0.01 & 1.74e-05 & 512 \\
+0.85 & 1.20 & 1.15 & 1.15 & 0.00 & 1.35e-04 & 512 \\
+0.85 & 1.40 & 1.15 & 1.15 & 0.00 & 1.15e-04 & 512 \\
+0.85 & 1.80 & 1.15 & 1.15 & 0.00 & 8.11e-05 & 512 \\
+\bottomrule
+\end{tabular}
+\end{table}

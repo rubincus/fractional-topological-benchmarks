@@ -2,15 +2,17 @@
 
 The individual ingredients used here are not new. Caputo discretizations, spectral fractional Laplacians, fPINNs, neural operators, graph neural PDE solvers, spectral filters, and reproducibility checklists all have established literatures. The novelty claimed in this paper is the falsifiable integration of these ingredients into one regenerated benchmark suite for a combined fractional-topological operator. The working hypothesis is:
 \begin{quote}
-  A reproducible fractional-topological benchmark can detect stability, loss of positivity, and Pareto non-optimality of combined nonlocal operators before stronger physical or learning claims are made.
+  A fractional-topological benchmark can detect stability, loss of positivity, and Pareto non-optimality of combined nonlocal operators before stronger physical or learning claims are made.
 \end{quote}
 This is the claim tested by the manuscript. The paper does not claim a new fractional derivative, a new universal fPINN method, a new neural operator, or a trained graph generator.
+
+\input{paper_tables/tab_related_work_positioning}
 
 \subsection{Fractional numerical solvers and fPINNs}
 
 Classical fractional calculus provides the analytic basis for the Caputo and Riesz operators used in the suite \citep{Samko1993Fractional,Podlubny1999Fractional,Kilbas2006Theory}. The L1 scheme and spectral functional calculus are therefore baseline numerical tools, not the novelty. Fractional PINNs were introduced to encode fractional residuals in neural losses \citep{Pang2019fPINN}, and recent work has expanded their use in inverse fractional problems and implementation studies \citep{Thakur2024FractionalPINNRheology,Dabiri2025FractionalPINNAccount}. General PINN software such as DeepXDE provides a mature implementation route for standard residual-and-boundary training \citep{Lu2021DeepXDE}. Those works target neural solution or inverse modeling. Our contribution is different: the fPINN is treated as one audited module inside a broader benchmark, and the direct L1 solver is kept as a required baseline. The present code includes a soft-constraint fPINN variant as a framework-independent comparator; a full DeepXDE reproduction remains an external implementation check for a larger campaign. The result that the direct solver is more accurate is not hidden; it is part of the validation boundary.
 
-PINN reliability is also known to be delicate. Gradient imbalance, difficult loss landscapes, precision effects, and residual-error mismatch can produce misleadingly small training losses \citep{Wang2021Gradient,Wang2022NTK,Krishnapriyan2021FailureModes,Xu2025FP64PINN}. For this reason, the present suite reports multi-seed errors, residual-only and anchor ablations, soft-constraint variants, architecture sensitivity, gradient norms, and direct solver comparisons.
+PINN reliability is also known to be delicate. Gradient imbalance, difficult loss landscapes, precision effects, and residual-error mismatch can produce misleadingly small training losses \citep{Wang2021Gradient,Wang2022NTK,Krishnapriyan2021FailureModes,Xu2025FP64PINN}. For this reason, the present suite reports multi-seed errors, residual-only and anchor ablations, soft-constraint variants, limited architecture robustness checks, gradient norms, and direct solver comparisons.
 
 \subsection{Neural operators and graph PDE solvers}
 
@@ -26,7 +28,7 @@ Graph regularization and graph neural networks provide many ways to use topology
 
 \subsection{Reproducibility standards}
 
-Computational reproducibility requires more than source code availability. Recent guidance emphasizes version control, persistent sharing, environment capture, documentation, and executable workflows \citep{Ziemann2023FivePillars,HernandezColom2025ReproPolicies}. The present package follows this direction by regenerating CSV files, LaTeX tables, figures, macros, and tests from one script. However, a journal submission still requires an external frozen archive with URL, commit hash, and DOI. Until those identifiers exist, the manuscript should be considered technically reproducible locally but not fully submission-ready.
+Computational reproducibility requires more than source code availability. Recent guidance emphasizes version control, persistent sharing, environment capture, documentation, and executable workflows \citep{Ziemann2023FivePillars,HernandezColom2025ReproPolicies}. The present package follows this direction by regenerating CSV files, LaTeX tables, figures, macros, and tests from one script. The public repository is \url{https://github.com/rubincus/fractional-topological-benchmarks}. For journal submission, the final release must still record the exact commit hash and a persistent DOI from Zenodo, OSF, Figshare, or an accepted equivalent.
 
 \subsection{Gap addressed by this suite}
 

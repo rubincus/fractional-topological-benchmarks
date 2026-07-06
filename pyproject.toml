@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mdfa-sciml"
 version = "0.1.0"
-description = "Reproducible fractional-topological SciML benchmarks for the MDFA manuscript."
+description = "Fractional-topological SciML benchmark suite for the MDFA manuscript."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

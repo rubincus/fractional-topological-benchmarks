@@ -11,7 +11,7 @@ Positioning:
 - Treat a public/anonymous repository URL, frozen commit hash and DOI as mandatory pre-submission requirements.
 
 Recommended title direction:
-Reproducible fractional-topological falsification suite for nonlocal operators, finite graphs and SciML benchmarks.
+Fractional-topological benchmark suite for nonlocal operators, finite graphs and SciML residual tests.
 
 Main editorial risk:
 As a pure spectral UV filter, MDFA is not Pareto-dominant against fixed cutoffs and heat-kernel filters. The manuscript should frame the contribution as an auditable fractional-topological solver framework rather than as a superior standalone UV regulator. The fPINN result is now a controlled manufactured benchmark with ablations, not a full physical validation.

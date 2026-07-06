@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\caption{Expected generated outputs after running the reproduction scripts.}
+\label{tab:expected-outputs}
+\small
+\begin{tabular}{p{0.25\textwidth}p{0.25\textwidth}p{0.10\textwidth}p{0.28\textwidth}}
+\toprule
+\textbf{Output group} & \textbf{Path pattern} & \textbf{Count} & \textbf{Use} \\
+\midrule
+Benchmark CSV files & \path{results/benchmarks/*.csv} & 30 & Numerical source for reported tables and figures.\\
+LaTeX tables and macros & \path{paper_tables/*.tex} & 37 & Manuscript tables and numerical macros regenerated from CSV outputs.\\
+Vector figures & \path{assets/*.pdf} & 38 & Publication figures produced by the benchmark and asset scripts.\\
+CSV checksum manifest & \path{submission/csv_checksums_sha256.txt} & 1 & SHA-256 checksums for regenerated tabular data.\\
+Release checksum manifest & \path{submission/release_manifest_sha256.txt} & 1 & SHA-256 checksums for the source, manuscript, figures, data, and metadata.\\
+\bottomrule
+\end{tabular}
+\end{table}

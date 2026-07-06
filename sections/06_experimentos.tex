@@ -1,4 +1,4 @@
-\section{Reproducible computational benchmarks}
+\section{Computational benchmarks}
 
 The numerical phase is a protocol for validation and falsification. The goal is not to simulate a complete cosmology. The goal is to verify that the implemented operators satisfy basic consistency, stability, and baseline-comparison tests before they are used inside SciML or future graph-generative modules.
 
@@ -27,7 +27,7 @@ With $\alpha=0.65$ and $p=3$, the benchmark reaches empirical order \MDFACaputoO
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.78\textwidth]{assets/fig02_caputo_convergence.pdf}
-  \caption{Reproducible convergence of the Caputo L1 scheme against a manufactured solution.}
+  \caption{Convergence of the Caputo L1 scheme against a manufactured solution.}
 \end{figure}
 
 \subsection{E1 and E2: manufactured scalar solvers}
@@ -44,6 +44,10 @@ This is not a closed coupled spacetime field simulation. It is a manufactured sc
 
 \input{paper_tables/tab_fractional_diffusion}
 \input{paper_tables/tab_fractional_diffusion_3d}
+
+To avoid validating only one convenient parameter point, we also run a direct-solver stress test over several memory orders and spatial fractional orders. This test is deliberately non-neural: it checks whether the deterministic L1/spectral reference remains stable across the parameter region used to interpret the fPINN and UV/IR experiments.
+
+\input{paper_tables/tab_solver_parameter_sweep}
 
 \begin{figure}[H]
   \centering
@@ -92,6 +96,10 @@ The main suite couples one effective $\alpha$ for auditability. We also report a
 The cycle graph with $n$ nodes is used as a periodic discretization of $S^1$. After scaling the graph Laplacian by $h^{-2}$, with $h=1/n$, the first fractional eigenvalues are compared against $(2\pi m)^{2\alpha}$. The maximum spectral error decreases with order \MDFAGraphRefinementOrder\ and reaches \MDFAGraphRefinementError.
 
 \input{paper_tables/tab_graph_refinement}
+
+The same refinement diagnostic is repeated for several graph fractional orders. This is more relevant than adding another graph visualization, because it tests whether the spectral functional calculus behaves consistently as $\alpha_G$ changes.
+
+\input{paper_tables/tab_graph_refinement_alpha_sweep}
 
 \begin{figure}[H]
   \centering

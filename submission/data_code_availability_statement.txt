@@ -14,9 +14,12 @@ The CSV files under results/benchmarks/ provide the underlying tabular data for
 the manuscript tables and figures. PyTorch is used in CPU mode for the fPINN
 multi-seed and ablation benchmarks; no GPU-specific dependency is required.
 
-The current package is a local pre-submission snapshot. Before journal
-submission, the authors must upload the exact source tree to a public or
-anonymous review repository, report the frozen commit hash, archive the release
-on Zenodo/OSF or an accepted equivalent, and include a checksum manifest for the
-submitted archive. Without those identifiers, the release should not be
-described as frozen.
+The public repository is:
+
+https://github.com/rubincus/fractional-topological-benchmarks
+
+Before journal submission, the authors must report the exact frozen commit
+hash, archive the release on Zenodo/OSF or an accepted equivalent, and include
+the generated checksum manifests for the submitted archive and CSV files.
+Without the commit hash, DOI and checksums, the release should not be described
+as frozen.

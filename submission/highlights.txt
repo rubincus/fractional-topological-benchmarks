@@ -1,4 +1,4 @@
-Reproducible fractional-topological benchmarks for finite-graph solvers.
+Fractional-topological benchmarks for finite-graph solvers.
 Manufactured 1D+1 and separable scalar three-dimensional solvers are validated.
 CPU fPINN ablations and sensitivity sweeps separate residual learning from supervision.
 Graph-family protocols, refinement and non-diagonal Omega perturbations audit stability.

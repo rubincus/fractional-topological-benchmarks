@@ -1,4 +1,4 @@
-name: reproducibility
+name: ci
 
 on:
   push:
@@ -21,3 +21,5 @@ jobs:
         run: python -m pytest
       - name: Regenerate benchmarks
         run: python scripts/run_benchmarks.py
+      - name: Write checksum manifests
+        run: python scripts/write_manifest.py

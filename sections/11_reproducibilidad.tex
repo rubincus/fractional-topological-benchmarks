@@ -22,24 +22,28 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest
 .\.venv\Scripts\python.exe scripts\run_benchmarks.py
+.\.venv\Scripts\python.exe scripts\write_manifest.py
 \end{lstlisting}
 The PyTorch layer is used in CPU mode. No GPU is required for the reported results.
 
 \input{paper_tables/tab_environment}
 \input{paper_tables/tab_runtime_summary}
+\input{paper_tables/tab_expected_outputs}
 
 \subsection{Release identifiers and CI}
 
-The local package is executable, but a journal submission requires an external frozen archive. The submitted version must include all of the following metadata in the data/code availability statement and in the reference list:
+The local package is executable and the public repository is \url{https://github.com/rubincus/fractional-topological-benchmarks}. A journal submission still requires a frozen archival release. The submitted version must include all of the following metadata in the data/code availability statement and in the reference list:
 \begin{enumerate}
-  \item an anonymous review URL or a public repository URL;
+  \item the public repository URL or an anonymous review URL;
   \item the exact commit hash of the submitted snapshot;
   \item a persistent DOI from Zenodo, OSF, Figshare, or an equivalent archival service;
   \item checksums for the archive and regenerated CSV files;
   \item license metadata: MIT for code and CC-BY-4.0 for manuscript and figures, unless journal policy requires otherwise;
   \item CI: \texttt{.github/workflows/ci.yml} is included for Ubuntu CPU reproduction.
 \end{enumerate}
-If these identifiers are absent, the manuscript should be treated as a local pre-submission draft rather than a submission-ready SCIE article.
+If the exact commit hash, archival DOI, and checksums are absent from the submitted files, the manuscript should be treated as a pre-submission draft rather than a submission-ready SCIE article.
+
+The reproduction scripts \texttt{reproduce.ps1} and \texttt{reproduce.sh} run the tests, regenerate benchmark CSV files, rewrite tables and figures, and produce SHA-256 manifests. The checksum files are \path{submission/csv_checksums_sha256.txt} and \path{submission/release_manifest_sha256.txt}.
 
 \subsection{Tests and tolerances}
 
@@ -48,6 +52,10 @@ The \texttt{pytest} suite checks Caputo convergence, Riesz eigenfunctions, 1D+1 
 \input{paper_tables/tab_test_tolerances}
 
 These tests do not cover Graph-VAE training or the full spinor-metric coupling. Those modules must be added to CI before generative or strong geometric claims are made.
+
+\subsection{Licensing and research-ethics scope}
+
+The code is released under the MIT license. The manuscript text, generated tables, and figures are released under CC-BY-4.0 unless journal policy supersedes that license. The benchmark uses manufactured numerical fields, synthetic graphs, and generated CSV outputs only. It uses no human data, no animal data, and no biological specimens.
 
 \subsection{Traceability and internal rejection criteria}
 
